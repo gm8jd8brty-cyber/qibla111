@@ -1,0 +1,28 @@
+{
+  "name": "Review",
+  "type": "object",
+  "properties": {
+    "mosque_id": {
+      "type": "string",
+      "description": "\u0645\u0639\u0631\u0651\u0641 \u0627\u0644\u0645\u0633\u062c\u062f \u0627\u0644\u0645\u0631\u062a\u0628\u0637 \u0628\u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0631\u0627\u062c\u0639"
+    },
+    "rating": {
+      "type": "number",
+      "description": "\u0627\u0644\u062a\u0642\u064a\u064a\u0645 \u0645\u0646 1 \u0625\u0644\u0649 5"
+    },
+    "comment": {
+      "type": "string",
+      "description": "\u0646\u0635 \u0627\u0644\u0645\u0631\u0627\u062c\u0639\u0629"
+    }
+  },
+  "required": [
+    "mosque_id",
+    "user_name",
+    "rating",
+    "comment"
+  ]
+}

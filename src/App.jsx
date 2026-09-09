@@ -7,6 +7,13 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 // Add page imports here
+import Start from '@/pages/Start';
+import Home from '@/pages/Home';
+import MosqueList from '@/pages/MosqueList';
+import MosqueDetail from '@/pages/MosqueDetail';
+import Recommendation from '@/pages/Recommendation';
+import Saved from '@/pages/Saved';
+import Layout from '@/components/Layout';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -35,6 +42,14 @@ const AuthenticatedApp = () => {
   return (
     <Routes>
       {/* Add your page Route elements here */}
+      <Route path="/" element={<Start />} />
+      <Route element={<Layout />}>
+        <Route path="/home" element={<Home />} />
+        <Route path="/mosques" element={<MosqueList />} />
+        <Route path="/recommendation" element={<Recommendation />} />
+        <Route path="/saved" element={<Saved />} />
+        <Route path="/mosque/:id" element={<MosqueDetail />} />
+      </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

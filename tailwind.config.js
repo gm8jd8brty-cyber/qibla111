@@ -11,6 +11,17 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			qibla: {
+  				bg: '#F4F6F4',
+  				surface: '#FFFFFF',
+  				primary: '#0D3B2E',
+  				secondary: '#135D48',
+  				gold: '#C5A059',
+  				muted: '#5A6B65',
+  				available: '#2E7D32',
+  				moderate: '#ED6C02',
+  				full: '#D32F2F',
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -66,7 +77,9 @@ module.exports = {
   			heading: ['var(--font-heading)'],
   			body: ['var(--font-body)'],
   			display: ['var(--font-display)'],
-  			mono: ['var(--font-mono)']
+  			mono: ['var(--font-mono)'],
+  			amiri: ['Amiri', 'serif'],
+  			tajawal: ['Tajawal', 'sans-serif']
   		},
   		keyframes: {
   			'accordion-down': {
