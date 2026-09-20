@@ -37,6 +37,13 @@ export default function Saved() {
           ))}
         </div>
       )}
+
+      <button
+        onClick={() => navigate("/admin")}
+        className="w-full text-sm text-qibla-muted py-3 mt-2"
+      >
+        لوحة الإدارة
+      </button>
     </div>
   );
 }

@@ -13,6 +13,8 @@ import MosqueList from '@/pages/MosqueList';
 import MosqueDetail from '@/pages/MosqueDetail';
 import Recommendation from '@/pages/Recommendation';
 import Saved from '@/pages/Saved';
+import Admin from '@/pages/Admin';
+import GoogleMosques from '@/pages/GoogleMosques';
 import Layout from '@/components/Layout';
 
 const AuthenticatedApp = () => {
@@ -49,6 +51,8 @@ const AuthenticatedApp = () => {
         <Route path="/recommendation" element={<Recommendation />} />
         <Route path="/saved" element={<Saved />} />
         <Route path="/mosque/:id" element={<MosqueDetail />} />
+        <Route path="/admin" element={<Admin />} />
+        <Route path="/google-mosques" element={<GoogleMosques />} />
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
