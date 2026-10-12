@@ -1,0 +1,37 @@
+{
+  "name": "ServicesAroundMosque",
+  "type": "object",
+  "properties": {
+    "mosque_id": {
+      "type": "string",
+      "description": "\u0645\u0639\u0631\u0651\u0641 \u0627\u0644\u0645\u0633\u062c\u062f \u0627\u0644\u0645\u0631\u062a\u0628\u0637 (FK)"
+    },
+    "service_type": {
+      "type": "string",
+      "enum": [
+        "\u0628\u0642\u0627\u0644\u0629",
+        "\u0645\u063a\u0633\u0644\u0629",
+        "\u0635\u064a\u062f\u0644\u064a\u0629",
+        "\u0623\u062e\u0631\u0649"
+      ],
+      "description": "\u0646\u0648\u0639 \u0627\u0644\u062e\u062f\u0645\u0629 \u062d\u0648\u0644 \u0627\u0644\u0645\u0633\u062c\u062f"
+    },
+    "location": {
+      "type": "string",
+      "description": "\u0627\u0644\u0645\u0648\u0642\u0639"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "\u0645\u062a\u0627\u062d",
+        "\u063a\u064a\u0631 \u0645\u062a\u0627\u062d"
+      ],
+      "default": "\u0645\u062a\u0627\u062d",
+      "description": "\u0627\u0644\u062d\u0627\u0644\u0629"
+    }
+  },
+  "required": [
+    "mosque_id",
+    "service_type"
+  ]
+}

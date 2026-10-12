@@ -6,13 +6,17 @@
       "type": "string",
       "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062c\u062f"
     },
+    "name_en": {
+      "type": "string",
+      "description": "\u0627\u0633\u0645 \u0627\u0644\u0645\u0633\u062c\u062f \u0628\u0627\u0644\u0625\u0646\u062c\u0644\u064a\u0632\u064a\u0629"
+    },
     "address": {
       "type": "string",
       "description": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0627\u0644\u0645\u0646\u0633\u0651\u0642 \u0645\u0646 Google"
     },
     "place_id": {
       "type": "string",
-      "description": "\u0645\u0639\u0631\u0651\u0641 \u0627\u0644\u0645\u0643\u0627\u0646 \u0645\u0646 Google (\u064a\u064f\u0633\u062a\u062e\u062f\u0645 \u0644\u0645\u0646\u0639 \u0627\u0644\u062a\u0643\u0631\u0627\u0631 \u0641\u064a \u0627\u0644\u062f\u0627\u0644\u0629 \u0627\u0644\u062e\u0644\u0641\u064a\u0629)"
+      "description": "\u0645\u0639\u0631\u0651\u0641 \u0627\u0644\u0645\u0643\u0627\u0646 \u0645\u0646 Google (\u064a\u064f\u0633\u062a\u062e\u062f\u0645 \u0644\u0645\u0646\u0639 \u0627\u0644\u062a\u0643\u0631\u0627\u0631)"
     },
     "latitude": {
       "type": "number",
@@ -37,37 +41,105 @@
     "capacity": {
       "type": "number",
       "default": 0,
-      "description": "\u0627\u0644\u0637\u0627\u0642\u0629 \u0627\u0644\u0627\u0633\u062a\u064a\u0639\u0627\u0628\u064a\u0629 \u0627\u0644\u0643\u0644\u064a\u0629 (\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0634\u0631\u0648\u0639)"
+      "description": "\u0627\u0644\u0637\u0627\u0642\u0629 \u0627\u0644\u0627\u0633\u062a\u064a\u0639\u0627\u0628\u064a\u0629 \u0644\u0644\u0645\u0635\u0644\u064a\u0646 (\u0631\u062c\u0627\u0644)"
+    },
+    "women_capacity": {
+      "type": "number",
+      "default": 0,
+      "description": "\u0637\u0627\u0642\u0629 \u0627\u0633\u062a\u064a\u0639\u0627\u0628 \u0627\u0644\u0646\u0633\u0627\u0621"
+    },
+    "shops_count": {
+      "type": "number",
+      "default": 0,
+      "description": "\u0639\u062f\u062f \u0627\u0644\u0645\u062d\u0644\u0627\u062a"
+    },
+    "quran_teaching": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u062a\u062d\u0641\u064a\u0638 \u0642\u0631\u0622\u0646"
+    },
+    "friday_prayer": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u062e\u0637\u0628\u0629 \u0627\u0644\u062c\u0645\u0639\u0629"
+    },
+    "eid_prayer": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0635\u0644\u0627\u0629 \u0648\u062e\u0637\u0628\u0629 \u0627\u0644\u0639\u064a\u062f"
+    },
+    "additional_services": {
+      "type": "string",
+      "default": "",
+      "description": "\u062e\u062f\u0645\u0627\u062a \u0625\u0636\u0627\u0641\u064a\u0629"
+    },
+    "ministry_classification": {
+      "type": "string",
+      "enum": [
+        "\u062c\u0627\u0645\u0639",
+        "\u0645\u0633\u062c\u062f \u0635\u063a\u064a\u0631"
+      ],
+      "description": "\u062a\u0635\u0646\u064a\u0641 \u0627\u0644\u0645\u0633\u062c\u062f \u0645\u0646 \u0627\u0644\u0648\u0632\u0627\u0631\u0629"
+    },
+    "men_prayer_capacity": {
+      "type": "number",
+      "default": 0,
+      "description": "\u0639\u062f\u062f \u0627\u0644\u0645\u0635\u0644\u064a\u0627\u062a - \u0631\u062c\u0627\u0644"
+    },
+    "men_wudu_facilities": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0645\u0631\u0627\u0641\u0642 \u0627\u0644\u0648\u0636\u0648\u0621 - \u0631\u062c\u0627\u0644"
+    },
+    "men_bathrooms_count": {
+      "type": "number",
+      "default": 0,
+      "description": "\u0639\u062f\u062f \u0627\u0644\u062d\u0645\u0627\u0645\u0627\u062a - \u0631\u062c\u0627\u0644"
+    },
+    "men_parking": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0645\u0648\u0627\u0642\u0641 \u0627\u0644\u0633\u064a\u0627\u0631\u0627\u062a - \u0631\u062c\u0627\u0644"
+    },
+    "men_special_needs": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u062e\u062f\u0645\u0627\u062a \u0630\u0648\u064a \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u062c\u0627\u062a \u0627\u0644\u062e\u0627\u0635\u0629 - \u0631\u062c\u0627\u0644"
+    },
+    "women_prayer_area": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0645\u0635\u0644\u0649 \u0627\u0644\u0646\u0633\u0627\u0621"
+    },
+    "women_prayer_capacity": {
+      "type": "number",
+      "default": 0,
+      "description": "\u0639\u062f\u062f \u0627\u0644\u0645\u0635\u0644\u064a\u0627\u062a - \u0646\u0633\u0627\u0621"
+    },
+    "women_wudu_facilities": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0645\u0631\u0627\u0641\u0642 \u0627\u0644\u0648\u0636\u0648\u0621 - \u0646\u0633\u0627\u0621"
+    },
+    "women_bathrooms_count": {
+      "type": "number",
+      "default": 0,
+      "description": "\u0639\u062f\u062f \u0627\u0644\u062d\u0645\u0627\u0645\u0627\u062a - \u0646\u0633\u0627\u0621"
+    },
+    "women_parking": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0645\u0648\u0627\u0642\u0641 \u0627\u0644\u0633\u064a\u0627\u0631\u0627\u062a - \u0646\u0633\u0627\u0621"
+    },
+    "women_special_needs": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u062e\u062f\u0645\u0627\u062a \u0630\u0648\u064a \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u062c\u0627\u062a \u0627\u0644\u062e\u0627\u0635\u0629 - \u0646\u0633\u0627\u0621"
     },
     "capacity_current": {
       "type": "number",
       "default": 0,
-      "description": "\u0627\u0644\u0639\u062f\u062f \u0627\u0644\u062d\u0627\u0644\u064a \u0644\u0644\u0645\u0635\u0644\u064a\u0646 (\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0634\u0631\u0648\u0639)"
-    },
-    "bathrooms_available": {
-      "type": "boolean",
-      "default": false,
-      "description": "\u062a\u0648\u0641\u0631 \u062f\u0648\u0631\u0627\u062a \u0627\u0644\u0645\u064a\u0627\u0647 (\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0634\u0631\u0648\u0639)"
-    },
-    "elevators_available": {
-      "type": "boolean",
-      "default": false,
-      "description": "\u062a\u0648\u0641\u0631 \u0627\u0644\u0645\u0635\u0627\u0639\u062f (\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0634\u0631\u0648\u0639)"
-    },
-    "wheelchairs_available": {
-      "type": "boolean",
-      "default": false,
-      "description": "\u062a\u0648\u0641\u0631 \u062a\u062c\u0647\u064a\u0632\u0627\u062a \u0627\u0644\u0643\u0631\u0627\u0633\u064a \u0627\u0644\u0645\u062a\u062d\u0631\u0643\u0629 (\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0634\u0631\u0648\u0639)"
-    },
-    "air_conditioning_available": {
-      "type": "boolean",
-      "default": false,
-      "description": "\u062a\u0648\u0641\u0631 \u0627\u0644\u062a\u0643\u064a\u064a\u0641 (\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0634\u0631\u0648\u0639)"
-    },
-    "needs_description": {
-      "type": "string",
-      "default": "",
-      "description": "\u0648\u0635\u0641 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u062c\u0627\u062a \u0627\u0644\u062e\u0627\u0635\u0629 (\u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0645\u0634\u0631\u0648\u0639)"
+      "description": "\u0627\u0644\u0639\u062f\u062f \u0627\u0644\u062d\u0627\u0644\u064a \u0644\u0644\u0645\u0635\u0644\u064a\u0646"
     },
     "last_updated": {
       "type": "string",
