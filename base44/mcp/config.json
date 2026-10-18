@@ -1,0 +1,12 @@
+{
+  "auth": "none",
+  "tools": {
+    "entity_overrides": {
+      "Mosques": { "operations": ["read"] },
+      "MosqueClassifications": { "operations": ["read"] },
+      "MosqueServices": { "operations": ["read"] },
+      "UserRatings": { "operations": ["read"] },
+      "User": { "operations": [] }
+    }
+  }
+}
