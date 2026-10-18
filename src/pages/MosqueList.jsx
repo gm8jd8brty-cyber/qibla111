@@ -1,29 +1,40 @@
 import { useState, useEffect } from "react";
-import { Search } from "lucide-react";
+import { Search, RefreshCw } from "lucide-react";
 import MosqueCard from "@/components/MosqueCard";
-import { mosques, getDistance, USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
+import { getDistance, USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
+import { base44 } from "@/api/base44Client";
 
 export default function MosqueList() {
   const [search, setSearch] = useState("");
   const [userLocation, setUserLocation] = useState(USER_DEFAULT_LOCATION);
+  const [mosques, setMosques] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(
-      (pos) =>
-        setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      (pos) => setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
       () => {},
       { timeout: 5000 }
     );
   }, []);
 
-  const filtered = mosques
-    .filter((m) => !search || m.name.includes(search) || m.area.includes(search))
-    .sort(
-      (a, b) =>
-        getDistance(userLocation.lat, userLocation.lng, a.lat, a.lng) -
-        getDistance(userLocation.lat, userLocation.lng, b.lat, b.lng)
-    );
+  useEffect(() => {
+    setLoading(true);
+    base44.entities.Mosques.filter(
+      search ? { name: { $regex: search, $options: "i" } } : {},
+      { sort: "-updated_date", limit: 100 }
+    )
+      .then((page) => setMosques(page.items || page))
+      .catch(() => setMosques([]))
+      .finally(() => setLoading(false));
+  }, [search]);
+
+  const sorted = [...mosques].sort(
+    (a, b) =>
+      getDistance(userLocation.lat, userLocation.lng, a.latitude, a.longitude) -
+      getDistance(userLocation.lat, userLocation.lng, b.latitude, b.longitude)
+  );
 
   return (
     <div className="h-full overflow-y-auto p-4 space-y-4">
@@ -31,22 +42,29 @@ export default function MosqueList() {
         قائمة المساجد
       </h1>
       <div className="relative">
-        <Search
-          size={20}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-qibla-muted"
-        />
+        <Search size={20} className="absolute right-3 top-1/2 -translate-y-1/2 text-qibla-muted" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="ابحث باسم المسجد أو المنطقة"
+          placeholder="ابحث باسم المسجد"
           className="w-full h-12 pr-11 pl-4 rounded-2xl bg-white border border-gray-200 text-base text-qibla-primary placeholder:text-qibla-muted focus:outline-none focus:border-qibla-gold"
         />
       </div>
-      <div className="space-y-3">
-        {filtered.map((m) => (
-          <MosqueCard key={m.id} mosque={m} userLocation={userLocation} />
-        ))}
-      </div>
+      {loading ? (
+        <div className="flex justify-center py-20">
+          <RefreshCw className="animate-spin text-qibla-gold" size={28} />
+        </div>
+      ) : sorted.length === 0 ? (
+        <div className="text-center py-20">
+          <p className="text-qibla-muted">لا توجد مساجد مطابقة.</p>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {sorted.map((m) => (
+            <MosqueCard key={m.id} mosque={m} userLocation={userLocation} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

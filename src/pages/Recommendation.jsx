@@ -1,31 +1,41 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Sparkles, Navigation, MapPin } from "lucide-react";
+import { Sparkles, Navigation, MapPin, RefreshCw } from "lucide-react";
 import { getRecommendation, USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
 import MosqueCard from "@/components/MosqueCard";
+import { base44 } from "@/api/base44Client";
 
 const FILTERS = [
-  { key: "elderly", label: "كبار السن" },
-  { key: "accessibility", label: "سهولة الوصول" },
-  { key: "ac", label: "تكييف" },
+  { key: "special_needs", label: "ذوي الاحتياجات" },
+  { key: "women_prayer", label: "مصلى نساء" },
+  { key: "friday", label: "خطبة جمعة" },
 ];
 
 export default function Recommendation() {
   const navigate = useNavigate();
   const [userLocation, setUserLocation] = useState(USER_DEFAULT_LOCATION);
   const [activeFilters, setActiveFilters] = useState([]);
+  const [mosques, setMosques] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(
-      (pos) =>
-        setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      (pos) => setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
       () => {},
       { timeout: 5000 }
     );
   }, []);
 
+  useEffect(() => {
+    base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 100 })
+      .then((page) => setMosques(page.items || page))
+      .catch(() => setMosques([]))
+      .finally(() => setLoading(false));
+  }, []);
+
   const recommendations = getRecommendation(
+    mosques,
     userLocation.lat,
     userLocation.lng,
     Object.fromEntries(activeFilters.map((k) => [k, true]))
@@ -38,7 +48,21 @@ export default function Recommendation() {
       prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
     );
 
-  if (!best) return null;
+  if (loading) {
+    return (
+      <div className="h-full flex items-center justify-center">
+        <RefreshCw className="animate-spin text-qibla-gold" size={28} />
+      </div>
+    );
+  }
+
+  if (!best) {
+    return (
+      <div className="h-full flex items-center justify-center p-6 text-center">
+        <p className="text-qibla-muted">لا توجد مساجد متاحة حاليًا.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="h-full overflow-y-auto p-4 space-y-5">
@@ -46,15 +70,10 @@ export default function Recommendation() {
         <div className="w-16 h-16 rounded-full bg-qibla-gold/15 flex items-center justify-center mx-auto mb-3">
           <Sparkles size={32} className="text-qibla-gold" />
         </div>
-        <h1 className="text-2xl font-bold text-qibla-primary font-amiri">
-          الاقتراح الذكي
-        </h1>
-        <p className="text-sm text-qibla-muted mt-1">
-          أنسب مسجد لك الآن بناءً على القرب والازدحام والخدمات
-        </p>
+        <h1 className="text-2xl font-bold text-qibla-primary font-amiri">الاقتراح الذكي</h1>
+        <p className="text-sm text-qibla-muted mt-1">أنسب مسجد لك الآن بناءً على القرب والازدحام والخدمات</p>
       </div>
 
-      {/* فلاتر */}
       <div className="flex gap-2 overflow-x-auto pb-1">
         {FILTERS.map((f) => (
           <button
@@ -71,44 +90,28 @@ export default function Recommendation() {
         ))}
       </div>
 
-      {/* أفضل خيار */}
       <div className="bg-white rounded-2xl border-2 border-qibla-gold p-4 shadow-md">
         <div className="flex items-center gap-2 mb-3">
-          <span className="px-2.5 py-1 rounded-full bg-qibla-gold text-white text-xs font-bold">
-            الأفضل لك
-          </span>
+          <span className="px-2.5 py-1 rounded-full bg-qibla-gold text-white text-xs font-bold">الأفضل لك</span>
         </div>
-        <h2 className="text-xl font-bold text-qibla-primary font-amiri mb-1">
-          {best.mosque.name}
-        </h2>
+        <h2 className="text-xl font-bold text-qibla-primary font-amiri mb-1">{best.mosque.name}</h2>
         <div className="flex items-center gap-1 text-sm text-qibla-muted mb-3 flex-wrap">
           <MapPin size={14} />
-          <span>{best.mosque.area}</span>
+          <span>{best.mosque.address || "غير محدد"}</span>
           <span>•</span>
           <span>{best.distance.toFixed(1)} كم</span>
           <span>•</span>
-          <span style={{ color: best.status.color }} className="font-bold">
-            {best.status.label}
-          </span>
+          <span style={{ color: best.status.color }} className="font-bold">{best.status.label}</span>
         </div>
         <p className="text-sm text-qibla-secondary bg-qibla-bg rounded-xl p-3 mb-3 leading-relaxed">
-          أفضل خيار لك الآن: مسجد {best.mosque.name}، يبعد {best.distance.toFixed(1)}{" "}
-          كم، وحالته {best.status.label}.
+          أفضل خيار لك الآن: مسجد {best.mosque.name}، يبعد {best.distance.toFixed(1)} كم، وحالته {best.status.label}.
         </p>
         <div className="flex gap-2">
-          <button
-            onClick={() => navigate(`/mosque/${best.mosque.id}`)}
-            className="flex-1 h-12 bg-qibla-primary text-white rounded-xl font-bold"
-          >
+          <button onClick={() => navigate(`/mosque/${best.mosque.id}`)} className="flex-1 h-12 bg-qibla-primary text-white rounded-xl font-bold">
             التفاصيل
           </button>
           <button
-            onClick={() =>
-              window.open(
-                `https://www.google.com/maps/dir/?api=1&destination=${best.mosque.lat},${best.mosque.lng}`,
-                "_blank"
-              )
-            }
+            onClick={() => window.open(`https://www.google.com/maps/dir/?api=1&destination=${best.mosque.latitude},${best.mosque.longitude}`, "_blank")}
             className="flex-1 h-12 bg-qibla-gold text-qibla-primary rounded-xl font-bold flex items-center justify-center gap-2"
           >
             <Navigation size={18} />
@@ -117,20 +120,12 @@ export default function Recommendation() {
         </div>
       </div>
 
-      {/* خيارات أخرى */}
       {rest.length > 0 && (
         <div>
-          <h3 className="text-lg font-bold text-qibla-primary font-amiri mb-3">
-            خيارات أخرى مناسبة
-          </h3>
+          <h3 className="text-lg font-bold text-qibla-primary font-amiri mb-3">خيارات أخرى مناسبة</h3>
           <div className="space-y-3">
             {rest.map((r) => (
-              <MosqueCard
-                key={r.mosque.id}
-                mosque={r.mosque}
-                userLocation={userLocation}
-                compact
-              />
+              <MosqueCard key={r.mosque.id} mosque={r.mosque} userLocation={userLocation} compact />
             ))}
           </div>
         </div>

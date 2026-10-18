@@ -29,8 +29,8 @@ export default function GoogleMosques() {
   const [checking, setChecking] = useState(false);
 
   useEffect(() => {
-    base44.entities.Mosques.list("-updated_date", 100)
-      .then(setMosques)
+    base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 100 })
+      .then((page) => setMosques(page.items || page))
       .catch(() => setMosques([]))
       .finally(() => setLoading(false));
   }, []);

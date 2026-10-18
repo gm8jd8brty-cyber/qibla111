@@ -1,14 +1,15 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Search, Navigation, Sparkles } from "lucide-react";
+import { Search, Navigation, Sparkles, RefreshCw } from "lucide-react";
 import MapView from "@/components/MapView";
 import MosqueCard from "@/components/MosqueCard";
-import { mosques, getRecommendation, USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
+import { getRecommendation, USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
+import { base44 } from "@/api/base44Client";
 
 const FILTERS = [
-  { key: "elderly", label: "كبار السن" },
-  { key: "accessibility", label: "سهولة الوصول" },
-  { key: "ac", label: "تكييف" },
+  { key: "special_needs", label: "ذوي الاحتياجات" },
+  { key: "women_prayer", label: "مصلى نساء" },
+  { key: "friday", label: "خطبة جمعة" },
 ];
 
 export default function Home() {
@@ -16,28 +17,36 @@ export default function Home() {
   const [userLocation, setUserLocation] = useState(USER_DEFAULT_LOCATION);
   const [search, setSearch] = useState("");
   const [activeFilters, setActiveFilters] = useState([]);
+  const [mosques, setMosques] = useState([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(
-      (pos) =>
-        setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+      (pos) => setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
       () => {},
       { timeout: 5000 }
     );
   }, []);
 
+  useEffect(() => {
+    base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 100 })
+      .then((page) => setMosques(page.items || page))
+      .catch(() => setMosques([]))
+      .finally(() => setLoading(false));
+  }, []);
+
   const recommendations = getRecommendation(
+    mosques,
     userLocation.lat,
     userLocation.lng,
     Object.fromEntries(activeFilters.map((k) => [k, true]))
   );
   const best = recommendations[0];
 
-  const filtered = mosques.filter((m) => {
-    if (!search) return true;
-    return m.name.includes(search) || m.area.includes(search);
-  });
+  const filtered = search
+    ? mosques.filter((m) => m.name?.includes(search) || m.address?.includes(search))
+    : mosques;
 
   const toggleFilter = (key) =>
     setActiveFilters((prev) =>
@@ -46,13 +55,9 @@ export default function Home() {
 
   return (
     <div className="flex flex-col h-full">
-      {/* شريط البحث */}
       <div className="shrink-0 bg-qibla-bg/95 backdrop-blur px-4 pt-4 pb-3 border-b border-gray-100">
         <div className="relative">
-          <Search
-            size={20}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-qibla-muted"
-          />
+          <Search size={20} className="absolute right-3 top-1/2 -translate-y-1/2 text-qibla-muted" />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -77,13 +82,12 @@ export default function Home() {
         </div>
       </div>
 
-      {/* الخريطة */}
       <div className="relative h-[40vh] shrink-0">
         <MapView
           userLocation={userLocation}
+          mosques={mosques}
           onSelectMosque={(m) => navigate(`/mosque/${m.id}`)}
         />
-        {/* بانر الاقتراح العائم */}
         {best && (
           <div className="absolute bottom-3 left-3 right-3 z-[500]">
             <button
@@ -95,12 +99,8 @@ export default function Home() {
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-xs text-qibla-muted">أفضل خيار لك الآن</p>
-                <p className="text-sm font-bold text-qibla-primary truncate">
-                  {best.mosque.name}
-                </p>
-                <p className="text-xs text-qibla-muted">
-                  {best.distance.toFixed(1)} كم • {best.status.label}
-                </p>
+                <p className="text-sm font-bold text-qibla-primary truncate">{best.mosque.name}</p>
+                <p className="text-xs text-qibla-muted">{best.distance.toFixed(1)} كم • {best.status.label}</p>
               </div>
               <div className="shrink-0 flex items-center gap-1 text-qibla-gold text-sm font-bold">
                 <Navigation size={16} />
@@ -111,14 +111,17 @@ export default function Home() {
         )}
       </div>
 
-      {/* قائمة المساجد */}
       <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
-        <h2 className="text-lg font-bold text-qibla-primary font-amiri">
-          المساجد القريبة
-        </h2>
-        {filtered.map((m) => (
-          <MosqueCard key={m.id} mosque={m} userLocation={userLocation} compact />
-        ))}
+        <h2 className="text-lg font-bold text-qibla-primary font-amiri">المساجد القريبة</h2>
+        {loading ? (
+          <div className="flex justify-center py-10">
+            <RefreshCw className="animate-spin text-qibla-gold" size={28} />
+          </div>
+        ) : filtered.length === 0 ? (
+          <p className="text-center text-qibla-muted py-10">لا توجد مساجد بعد.</p>
+        ) : (
+          filtered.map((m) => <MosqueCard key={m.id} mosque={m} userLocation={userLocation} compact />)
+        )}
       </div>
     </div>
   );

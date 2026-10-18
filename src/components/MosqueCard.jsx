@@ -1,15 +1,15 @@
 import { Link } from "react-router-dom";
 import { MapPin, Heart } from "lucide-react";
-import { getStatus, getDistance } from "@/lib/mosqueData";
+import { getStatus, getDistance, getTotalCapacity } from "@/lib/mosqueData";
 import ServiceBadges from "./ServiceBadges";
-import StarRating from "./StarRating";
 import CapacityBar from "./CapacityBar";
 import { useSavedMosques } from "@/hooks/useSavedMosques";
 
 export default function MosqueCard({ mosque, userLocation, compact = false }) {
   const status = getStatus(mosque);
+  const totalCapacity = getTotalCapacity(mosque);
   const distance = userLocation
-    ? getDistance(userLocation.lat, userLocation.lng, mosque.lat, mosque.lng)
+    ? getDistance(userLocation.lat, userLocation.lng, mosque.latitude, mosque.longitude)
     : null;
   const { isSaved, toggle } = useSavedMosques();
   const saved = isSaved(mosque.id);
@@ -23,7 +23,7 @@ export default function MosqueCard({ mosque, userLocation, compact = false }) {
           </h3>
           <div className="flex items-center gap-1 text-sm text-qibla-muted mt-1">
             <MapPin size={14} className="shrink-0" />
-            <span>{mosque.area}</span>
+            <span className="truncate">{mosque.address || "غير محدد"}</span>
             {distance !== null && (
               <>
                 <span className="text-qibla-gold">•</span>
@@ -52,21 +52,18 @@ export default function MosqueCard({ mosque, userLocation, compact = false }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-2 mb-3">
-        <StarRating value={mosque.rating} size={16} />
-        <span className="text-sm font-medium text-qibla-muted">{mosque.rating}</span>
-      </div>
-
-      <div className="mb-3">
-        <div className="flex justify-between text-xs text-qibla-muted mb-1.5">
-          <span>الطاقة: {mosque.capacity.toLocaleString("en-US")} مصلٍ</span>
-          <span>الحالي: ~{mosque.current_count.toLocaleString("en-US")}</span>
+      {totalCapacity > 0 && (
+        <div className="mb-3">
+          <div className="flex justify-between text-xs text-qibla-muted mb-1.5">
+            <span>الطاقة: {totalCapacity.toLocaleString("en-US")} مصلٍ</span>
+            <span>الحالي: ~{(mosque.capacity_current || 0).toLocaleString("en-US")}</span>
+          </div>
+          <CapacityBar ratio={status.ratio} color={status.color} />
+          <div className="text-xs text-qibla-muted mt-1.5">
+            نسبة الازدحام: {Math.round(status.ratio * 100)}%
+          </div>
         </div>
-        <CapacityBar ratio={status.ratio} color={status.color} />
-        <div className="text-xs text-qibla-muted mt-1.5">
-          نسبة الازدحام: {Math.round(status.ratio * 100)}%
-        </div>
-      </div>
+      )}
 
       {!compact && <ServiceBadges mosque={mosque} />}
     </div>
