@@ -7,6 +7,7 @@ import { getStatus, getDistance, getTotalCapacity, USER_DEFAULT_LOCATION, hasCoo
 import StarRating from "@/components/StarRating";
 import CapacityBar from "@/components/CapacityBar";
 import MapView from "@/components/MapView";
+import NearbyServices from "@/components/NearbyServices";
 
 const MOSQUE_IMG = "https://media.base44.com/images/public/6aa1100ce2c8d364457398fc/ab6f9f5b8_generated_f94ee5b4.jpg";
 
@@ -200,6 +201,9 @@ export default function MosqueDetail() {
             <p className="text-sm text-qibla-muted mt-2 pt-2 border-t border-gray-50">{mosque.additional_services}</p>
           )}
         </div>
+
+        {/* خدمات حول المسجد */}
+        <NearbyServices mosqueId={id} />
 
         {/* الموقع على الخريطة */}
         {hasCoords && (
