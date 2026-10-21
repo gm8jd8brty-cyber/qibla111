@@ -41,7 +41,7 @@ export default function MosqueCard({ mosque, userLocation, compact = false }) {
           </span>
           <button
             onClick={() => toggle(mosque.id)}
-            className="p-1"
+            className="w-11 h-11 rounded-full flex items-center justify-center active:bg-qibla-bg"
             aria-label={saved ? "إزالة من المحفوظات" : "حفظ المسجد"}
           >
             <Heart

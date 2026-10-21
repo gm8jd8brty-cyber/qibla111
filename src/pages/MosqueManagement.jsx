@@ -93,10 +93,10 @@ export default function MosqueManagement() {
                   </div>
                 </div>
                 <div className="flex gap-2">
-                  <button onClick={() => { setEditing(m); setShowForm(true); }} className="w-10 h-10 rounded-full bg-qibla-bg flex items-center justify-center" aria-label="تعديل">
+                  <button onClick={() => { setEditing(m); setShowForm(true); }} className="w-11 h-11 rounded-full bg-qibla-bg flex items-center justify-center" aria-label="تعديل">
                     <Pencil size={18} className="text-qibla-secondary" />
                   </button>
-                  <button onClick={() => setConfirmDelete(m)} className="w-10 h-10 rounded-full bg-red-50 flex items-center justify-center" aria-label="حذف">
+                  <button onClick={() => setConfirmDelete(m)} className="w-11 h-11 rounded-full bg-red-50 flex items-center justify-center" aria-label="حذف">
                     <Trash2 size={18} className="text-red-500" />
                   </button>
                 </div>

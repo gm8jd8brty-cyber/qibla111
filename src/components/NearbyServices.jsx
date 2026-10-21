@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { Plus, Trash2, Wrench } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { useToast } from "@/components/ui/use-toast";
 
 export default function NearbyServices({ mosqueId }) {
+  const { toast } = useToast();
   const [services, setServices] = useState([]);
   const [loading, setLoading] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -38,8 +40,20 @@ export default function NearbyServices({ mosqueId }) {
   };
 
   const removeService = async (serviceId) => {
+    const previous = services;
     setServices((prev) => prev.filter((s) => s.id !== serviceId));
-    await base44.entities.MosqueServices.delete(serviceId);
+    try {
+      await base44.entities.MosqueServices.delete(serviceId);
+    } catch (err) {
+      // التراجع عن الحذف عند فشل الطلب
+      setServices(previous);
+      toast({
+        variant: "destructive",
+        title: "تعذّر حذف الخدمة",
+        description:
+          err?.response?.data?.error || err?.message || "حدث خطأ أثناء الحذف، تمت استعادة الخدمة",
+      });
+    }
   };
 
   return (
@@ -64,7 +78,7 @@ export default function NearbyServices({ mosqueId }) {
               {isAdmin && (
                 <button
                   onClick={() => removeService(s.id)}
-                  className="w-9 h-9 rounded-full bg-white flex items-center justify-center text-red-400"
+                  className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-red-400"
                   aria-label="حذف الخدمة"
                 >
                   <Trash2 size={16} />

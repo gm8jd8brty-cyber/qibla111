@@ -128,3 +128,13 @@
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* إظهار الأدراج السفلية (Bottom Sheet) فوق النوافذ المنبثقة */
+[data-vaul-overlay] {
+  z-index: 2999 !important;
+  background-color: rgb(0 0 0 / 0.4) !important;
+}
+
+[data-vaul-drawer] {
+  z-index: 3000 !important;
+}

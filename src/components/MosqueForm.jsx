@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
-import { X } from "lucide-react";
+import { X, Check, ChevronDown } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import {
-  Select,
-  SelectTrigger,
-  SelectValue,
-  SelectContent,
-  SelectItem,
-} from "@/components/ui/select";
+  Drawer,
+  DrawerTrigger,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer";
 
 const DEFAULT_FORM = {
   name: "", name_en: "", mosque_type: "جامع", classification_id: "",
@@ -41,24 +41,55 @@ function TextInput({ value, onChange, placeholder, type = "text" }) {
   );
 }
 
-function SelectInput({ value, onChange, options }) {
+/* قائمة اختيار تُفتح كدرج سفلي (Bottom Sheet) مناسب للمس على الجوال */
+function SelectInput({ value, onChange, options, title }) {
+  const [open, setOpen] = useState(false);
+  const selected = options.find((option) => option.value === value);
+
   return (
-    <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className="w-full h-11 px-3 rounded-lg bg-white border border-gray-200 text-base text-right text-qibla-primary data-[placeholder]:text-qibla-muted focus:outline-none focus:border-qibla-gold">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent
-        className="rounded-xl border-gray-200"
-        style={{ zIndex: 3000 }}
-        position="popper"
-      >
-        {options.map((option) => (
-          <SelectItem key={option.value} value={option.value} className="text-base text-right">
-            {option.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
+    <Drawer open={open} onOpenChange={setOpen} shouldScaleBackground={false}>
+      <DrawerTrigger asChild>
+        <button
+          type="button"
+          className="w-full h-11 px-3 rounded-lg bg-white border border-gray-200 text-base flex items-center justify-between gap-2"
+        >
+          <span className={selected ? "text-qibla-primary" : "text-qibla-muted"}>
+            {selected?.label || "اختر"}
+          </span>
+          <ChevronDown size={18} className="text-qibla-muted shrink-0" />
+        </button>
+      </DrawerTrigger>
+
+      <DrawerContent className="!z-[3000] mx-auto max-w-[480px] bg-white border-gray-100">
+        <DrawerHeader className="pb-2">
+          <DrawerTitle className="text-base font-bold text-qibla-primary font-amiri text-center">
+            {title || "اختر"}
+          </DrawerTitle>
+        </DrawerHeader>
+        <div className="px-3 pb-8 space-y-1 max-h-[50vh] overflow-y-auto">
+          {options.map((option) => (
+            <button
+              key={option.value}
+              type="button"
+              onClick={() => {
+                onChange(option.value);
+                setOpen(false);
+              }}
+              className={`w-full min-h-[48px] px-4 rounded-xl text-right text-base flex items-center justify-between gap-2 ${
+                option.value === value
+                  ? "bg-qibla-primary/10 text-qibla-primary font-bold"
+                  : "text-qibla-secondary"
+              }`}
+            >
+              <span>{option.label}</span>
+              {option.value === value && (
+                <Check size={18} className="text-qibla-gold shrink-0" />
+              )}
+            </button>
+          ))}
+        </div>
+      </DrawerContent>
+    </Drawer>
   );
 }
 
@@ -151,6 +182,7 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
             <Field label="نوع المسجد">
               <SelectInput
                 value={form.mosque_type}
+                title="نوع المسجد"
                 onChange={(val) => setForm((prev) => ({ ...prev, mosque_type: val }))}
                 options={[
                   { value: "جامع", label: "جامع" },
@@ -161,6 +193,7 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
             <Field label="التصنيف">
               <SelectInput
                 value={form.classification_id || "none"}
+                title="التصنيف"
                 onChange={(val) =>
                   setForm((prev) => ({
                     ...prev,
