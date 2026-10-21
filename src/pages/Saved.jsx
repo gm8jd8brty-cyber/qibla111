@@ -1,7 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Heart, RefreshCw } from "lucide-react";
 import MosqueCard from "@/components/MosqueCard";
+import PullToRefresh from "@/components/PullToRefresh";
 import { useSavedMosques } from "@/hooks/useSavedMosques";
 import { USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
 import { base44 } from "@/api/base44Client";
@@ -12,20 +13,31 @@ export default function Saved() {
   const [mosques, setMosques] = useState([]);
   const [loading, setLoading] = useState(true);
 
+  const load = useCallback(async () => {
+    if (saved.length === 0) {
+      setMosques([]);
+      return;
+    }
+    const page = await base44.entities.Mosques.filter({ id: { $in: saved } }, { limit: 100 });
+    setMosques(page.items || page);
+  }, [saved]);
+
   useEffect(() => {
     if (saved.length === 0) {
       setMosques([]);
       setLoading(false);
       return;
     }
-    base44.entities.Mosques.filter({ id: { $in: saved } }, { limit: 100 })
-      .then((page) => setMosques(page.items || page))
+    load()
       .catch(() => setMosques([]))
       .finally(() => setLoading(false));
-  }, [saved]);
+  }, [load, saved]);
+
+  const refresh = useCallback(() => load().catch(() => setMosques([])), [load]);
 
   return (
-    <div className="h-full overflow-y-auto p-4 space-y-4">
+    <PullToRefresh onRefresh={refresh} className="p-4">
+      <div className="space-y-4">
       <h1 className="text-2xl font-bold text-qibla-primary font-amiri pt-2">المحفوظات</h1>
       {loading ? (
         <div className="flex justify-center py-20">
@@ -53,6 +65,7 @@ export default function Saved() {
       <button onClick={() => navigate("/admin")} className="w-full text-sm text-qibla-muted py-3 mt-2">
         لوحة الإدارة
       </button>
-    </div>
+      </div>
+    </PullToRefresh>
   );
 }

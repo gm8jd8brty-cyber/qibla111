@@ -116,7 +116,7 @@ export default function MosqueDetail() {
             </span>
           )}
           <h1 className="text-2xl font-bold text-white font-amiri">{mosque.name}</h1>
-          <div className="flex items-center gap-1 text-white/90 text-sm mt-1">
+          <div className="flex items-center gap-1 text-white/90 text-sm mt-1 select-text">
             <MapPin size={14} />
             <span>{[mosque.district, mosque.address].filter(Boolean).join(" • ") || "غير محدد"}</span>
             <span>•</span>
@@ -198,7 +198,7 @@ export default function MosqueDetail() {
           <FacilityRow label="تحفيظ القرآن" available={mosque.quran_memorization} />
           <FacilityRow label="مصاحف متوفرة" available={mosque.quran_available} />
           {mosque.additional_services && (
-            <p className="text-sm text-qibla-muted mt-2 pt-2 border-t border-gray-50">{mosque.additional_services}</p>
+            <p className="text-sm text-qibla-muted mt-2 pt-2 border-t border-gray-50 select-text">{mosque.additional_services}</p>
           )}
         </div>
 
@@ -264,7 +264,7 @@ export default function MosqueDetail() {
                     <span className="font-bold text-qibla-primary">{r.user_name || "مستخدم"}</span>
                     <StarRating value={r.rating} size={14} />
                   </div>
-                  <p className="text-sm text-qibla-muted leading-relaxed">{r.comment}</p>
+                  <p className="text-sm text-qibla-muted leading-relaxed select-text">{r.comment}</p>
                 </div>
               ))}
             </div>

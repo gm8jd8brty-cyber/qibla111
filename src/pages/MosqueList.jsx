@@ -1,6 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Search, RefreshCw } from "lucide-react";
 import MosqueCard from "@/components/MosqueCard";
+import PullToRefresh from "@/components/PullToRefresh";
 import { getDistance, USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
 import { base44 } from "@/api/base44Client";
 
@@ -19,16 +20,22 @@ export default function MosqueList() {
     );
   }, []);
 
-  useEffect(() => {
-    setLoading(true);
-    base44.entities.Mosques.filter(
+  const load = useCallback(async () => {
+    const page = await base44.entities.Mosques.filter(
       search ? { name: { $regex: search, $options: "i" } } : {},
       { sort: "-updated_date", limit: 300 }
-    )
-      .then((page) => setMosques(page.items || page))
+    );
+    setMosques(page.items || page);
+  }, [search]);
+
+  useEffect(() => {
+    setLoading(true);
+    load()
       .catch(() => setMosques([]))
       .finally(() => setLoading(false));
-  }, [search]);
+  }, [load]);
+
+  const refresh = useCallback(() => load().catch(() => setMosques([])), [load]);
 
   const sorted = [...mosques].sort(
     (a, b) =>
@@ -37,7 +44,8 @@ export default function MosqueList() {
   );
 
   return (
-    <div className="h-full overflow-y-auto p-4 space-y-4">
+    <PullToRefresh onRefresh={refresh} className="p-4">
+      <div className="space-y-4">
       <h1 className="text-2xl font-bold text-qibla-primary font-amiri pt-2">
         قائمة المساجد
       </h1>
@@ -65,6 +73,7 @@ export default function MosqueList() {
           ))}
         </div>
       )}
-    </div>
+      </div>
+    </PullToRefresh>
   );
 }

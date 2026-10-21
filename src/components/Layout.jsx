@@ -1,6 +1,8 @@
-import { NavLink, useLocation, useNavigationType, useOutlet } from "react-router-dom";
+import { Suspense } from "react";
+import { NavLink, useLocation, useNavigate, useNavigationType, useOutlet } from "react-router-dom";
 import { Map, List, Sparkles, Heart, Settings as SettingsIcon } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import PageLoader from "@/components/PageLoader";
 
 const NAV_ITEMS = [
   { to: "/home", label: "الخريطة", Icon: Map },
@@ -12,9 +14,17 @@ const NAV_ITEMS = [
 
 export default function Layout() {
   const location = useLocation();
+  const navigate = useNavigate();
   const navigationType = useNavigationType();
   const outlet = useOutlet();
   const reduceMotion = useReducedMotion();
+
+  // النقر على التبويب النشط يعيد ضبط الشاشة من البداية
+  const handleTabClick = (event, to) => {
+    if (location.pathname !== to) return;
+    event.preventDefault();
+    navigate(to, { replace: true });
+  };
 
   // في الواجهة العربية (RTL) يبدأ الانتقال للأمام من اليسار، والرجوع من اليمين
   const isBack = navigationType === "POP";
@@ -51,7 +61,7 @@ export default function Layout() {
         >
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
-              key={location.pathname}
+              key={location.key}
               className="h-full"
               initial={{ x: isBack ? offset : -offset, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
@@ -61,7 +71,7 @@ export default function Layout() {
                 ease: [0.22, 1, 0.36, 1],
               }}
             >
-              {outlet}
+              <Suspense fallback={<PageLoader />}>{outlet}</Suspense>
             </motion.div>
           </AnimatePresence>
         </main>
@@ -73,6 +83,7 @@ export default function Layout() {
             <NavLink
               key={to}
               to={to}
+              onClick={(event) => handleTabClick(event, to)}
               className="flex flex-col items-center gap-1 px-1.5 py-2 min-w-[56px]"
             >
               {({ isActive }) => (

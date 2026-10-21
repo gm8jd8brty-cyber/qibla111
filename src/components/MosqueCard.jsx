@@ -23,7 +23,7 @@ export default function MosqueCard({ mosque, userLocation, compact = false }) {
           </h3>
           <div className="flex items-center gap-1 text-sm text-qibla-muted mt-1">
             <MapPin size={14} className="shrink-0" />
-            <span className="truncate">{mosque.address || "غير محدد"}</span>
+            <span className="truncate select-text">{mosque.address || "غير محدد"}</span>
             {distance !== null && (
               <>
                 <span className="text-qibla-gold">•</span>

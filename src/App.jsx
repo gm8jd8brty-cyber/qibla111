@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
@@ -7,23 +7,26 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
-// Add page imports here
-import Start from '@/pages/Start';
-import Home from '@/pages/Home';
-import MosqueList from '@/pages/MosqueList';
-import MosqueDetail from '@/pages/MosqueDetail';
-import Recommendation from '@/pages/Recommendation';
-import Saved from '@/pages/Saved';
-import Admin from '@/pages/Admin';
-import GoogleMosques from '@/pages/GoogleMosques';
-import MosqueManagement from '@/pages/MosqueManagement';
-import Settings from '@/pages/Settings';
-import Login from '@/pages/Login';
-import Register from '@/pages/Register';
-import ForgotPassword from '@/pages/ForgotPassword';
-import ResetPassword from '@/pages/ResetPassword';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import Layout from '@/components/Layout';
+import PageLoader from '@/components/PageLoader';
+
+// Add page imports here
+// تحميل مؤجّل للشاشات لتقليل حجم الرسم الأول
+const Start = lazy(() => import('@/pages/Start'));
+const Home = lazy(() => import('@/pages/Home'));
+const MosqueList = lazy(() => import('@/pages/MosqueList'));
+const MosqueDetail = lazy(() => import('@/pages/MosqueDetail'));
+const Recommendation = lazy(() => import('@/pages/Recommendation'));
+const Saved = lazy(() => import('@/pages/Saved'));
+const Admin = lazy(() => import('@/pages/Admin'));
+const GoogleMosques = lazy(() => import('@/pages/GoogleMosques'));
+const MosqueManagement = lazy(() => import('@/pages/MosqueManagement'));
+const Settings = lazy(() => import('@/pages/Settings'));
+const Login = lazy(() => import('@/pages/Login'));
+const Register = lazy(() => import('@/pages/Register'));
+const ForgotPassword = lazy(() => import('@/pages/ForgotPassword'));
+const ResetPassword = lazy(() => import('@/pages/ResetPassword'));
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -50,7 +53,8 @@ const AuthenticatedApp = () => {
 
   // Render the main app
   return (
-    <Routes>
+    <Suspense fallback={<PageLoader />}>
+      <Routes>
       {/* Add your page Route elements here */}
       <Route path="/" element={<Start />} />
       <Route path="/login" element={<Login />} />
@@ -75,7 +79,8 @@ const AuthenticatedApp = () => {
         </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 };
 

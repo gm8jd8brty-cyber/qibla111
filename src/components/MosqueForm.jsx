@@ -1,6 +1,13 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+  SelectContent,
+  SelectItem,
+} from "@/components/ui/select";
 
 const DEFAULT_FORM = {
   name: "", name_en: "", mosque_type: "جامع", classification_id: "",
@@ -31,6 +38,27 @@ function TextInput({ value, onChange, placeholder, type = "text" }) {
       placeholder={placeholder}
       className="w-full h-11 px-3 rounded-lg bg-white border border-gray-200 text-base focus:outline-none focus:border-qibla-gold"
     />
+  );
+}
+
+function SelectInput({ value, onChange, options }) {
+  return (
+    <Select value={value} onValueChange={onChange}>
+      <SelectTrigger className="w-full h-11 px-3 rounded-lg bg-white border border-gray-200 text-base text-right text-qibla-primary data-[placeholder]:text-qibla-muted focus:outline-none focus:border-qibla-gold">
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent
+        className="rounded-xl border-gray-200"
+        style={{ zIndex: 3000 }}
+        position="popper"
+      >
+        {options.map((option) => (
+          <SelectItem key={option.value} value={option.value} className="text-base text-right">
+            {option.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }
 
@@ -121,18 +149,32 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
             <Field label="اسم المسجد *"><TextInput value={form.name} onChange={set("name")} placeholder="مسجد..." /></Field>
             <Field label="الاسم بالإنجليزية"><TextInput value={form.name_en} onChange={set("name_en")} placeholder="Mosque name" /></Field>
             <Field label="نوع المسجد">
-              <select value={form.mosque_type} onChange={set("mosque_type")} className="w-full h-11 px-3 rounded-lg bg-white border border-gray-200 text-base focus:outline-none focus:border-qibla-gold">
-                <option value="جامع">جامع</option>
-                <option value="مسجد صغير">مسجد صغير</option>
-              </select>
+              <SelectInput
+                value={form.mosque_type}
+                onChange={(val) => setForm((prev) => ({ ...prev, mosque_type: val }))}
+                options={[
+                  { value: "جامع", label: "جامع" },
+                  { value: "مسجد صغير", label: "مسجد صغير" },
+                ]}
+              />
             </Field>
             <Field label="التصنيف">
-              <select value={form.classification_id} onChange={set("classification_id")} className="w-full h-11 px-3 rounded-lg bg-white border border-gray-200 text-base focus:outline-none focus:border-qibla-gold">
-                <option value="">بدون تصنيف</option>
-                {classifications.map((c) => (
-                  <option key={c.id} value={c.id}>{c.classification_name}</option>
-                ))}
-              </select>
+              <SelectInput
+                value={form.classification_id || "none"}
+                onChange={(val) =>
+                  setForm((prev) => ({
+                    ...prev,
+                    classification_id: val === "none" ? "" : val,
+                  }))
+                }
+                options={[
+                  { value: "none", label: "بدون تصنيف" },
+                  ...(classifications || []).map((c) => ({
+                    value: c.id,
+                    label: c.classification_name,
+                  })),
+                ]}
+              />
             </Field>
             <Field label="رقم المسجد"><TextInput value={form.mosque_number} onChange={set("mosque_number")} placeholder="1" /></Field>
             <Field label="الحي"><TextInput value={form.district} onChange={set("district")} placeholder="الزاهر" /></Field>
