@@ -165,7 +165,6 @@ export default function MosqueDetail() {
           </div>
           <FacilityRow label="مرافق الوضوء" available={mosque.men_wudu_facilities} />
           <FacilityRow label={`دورات المياه (${mosque.men_bathrooms || 0})`} available={(mosque.men_bathrooms || 0) > 0} />
-          <FacilityRow label="مواقف السيارات" available={mosque.men_parking} />
           <FacilityRow label="خدمات ذوي الاحتياجات الخاصة" available={mosque.men_special_needs} />
         </div>
 
@@ -184,7 +183,6 @@ export default function MosqueDetail() {
           </div>
           <FacilityRow label="مرافق الوضوء" available={mosque.women_wudu_facilities} />
           <FacilityRow label={`دورات المياه (${mosque.women_bathrooms || 0})`} available={(mosque.women_bathrooms || 0) > 0} />
-          <FacilityRow label="مواقف السيارات" available={mosque.women_parking} />
           <FacilityRow label="خدمات ذوي الاحتياجات الخاصة" available={mosque.women_special_needs} />
         </div>
 
