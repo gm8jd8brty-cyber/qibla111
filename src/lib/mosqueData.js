@@ -46,7 +46,7 @@ export function getRecommendation(mosques, userLat, userLng, preferences = {}) {
       const distanceScore = distance === null ? 0 : 1 / (1 + distance);
       let serviceBonus = 0;
       if (preferences.special_needs && (m.men_special_needs || m.women_special_needs)) serviceBonus += 0.3;
-      if (preferences.women_prayer && m.women_prayer_halls > 0) serviceBonus += 0.2;
+      if (preferences.women_prayer && (m.has_women_prayer_hall || m.women_prayer_halls > 0)) serviceBonus += 0.2;
       if (preferences.friday && m.friday_sermon) serviceBonus += 0.2;
       const score =
         distanceScore * 0.4 +

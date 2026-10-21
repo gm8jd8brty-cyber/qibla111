@@ -18,7 +18,7 @@ export default function MosqueManagement() {
     setLoading(true);
     try {
       const [mosquePage, classList] = await Promise.all([
-        base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 100 }),
+        base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 300 }),
         base44.entities.MosqueClassifications.list(),
       ]);
       setMosques(mosquePage.items || mosquePage);
@@ -80,8 +80,13 @@ export default function MosqueManagement() {
             <div key={m.id} className="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-lg font-bold text-qibla-primary font-amiri">{m.name}</h3>
-                  <p className="text-sm text-qibla-muted mt-0.5">{m.address || "بدون عنوان"}</p>
+                  <h3 className="text-lg font-bold text-qibla-primary font-amiri">
+                    {m.mosque_number ? `${m.mosque_number}. ` : ""}
+                    {m.name}
+                  </h3>
+                  <p className="text-sm text-qibla-muted mt-0.5">
+                    {[m.district, m.address].filter(Boolean).join(" • ") || "بدون عنوان"}
+                  </p>
                   <div className="flex items-center gap-2 mt-2 text-xs text-qibla-muted">
                     <span className="px-2 py-0.5 rounded-full bg-qibla-bg">{m.mosque_type || "غير مصنف"}</span>
                     <span>الطاقة: {getTotalCapacity(m).toLocaleString("en-US")}</span>

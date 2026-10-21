@@ -4,7 +4,9 @@ import { base44 } from "@/api/base44Client";
 
 const DEFAULT_FORM = {
   name: "", name_en: "", mosque_type: "جامع", classification_id: "",
+  mosque_number: "", district: "",
   address: "", latitude: "", longitude: "",
+  has_men_prayer_hall: false, has_women_prayer_hall: false, has_parking: false, quran_memorization: false,
   capacity_men: 0, capacity_women: 0, number_of_prayer_halls: 1, capacity_current: 0,
   quran_available: false, friday_sermon: false, eid_prayer: false, additional_services: "",
   men_prayer_halls: 0, men_wudu_facilities: false, men_bathrooms: 0, men_parking: false, men_special_needs: false,
@@ -132,7 +134,9 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
                 ))}
               </select>
             </Field>
-            <Field label="العنوان"><TextInput value={form.address} onChange={set("address")} placeholder="الحي، مكة المكرمة" /></Field>
+            <Field label="رقم المسجد"><TextInput value={form.mosque_number} onChange={set("mosque_number")} placeholder="1" /></Field>
+            <Field label="الحي"><TextInput value={form.district} onChange={set("district")} placeholder="الزاهر" /></Field>
+            <Field label="الموقع / العنوان"><TextInput value={form.address} onChange={set("address")} placeholder="الحي، مكة المكرمة" /></Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label="خط العرض (اختياري)"><TextInput value={form.latitude} onChange={set("latitude")} placeholder="21.4225" /></Field>
               <Field label="خط الطول (اختياري)"><TextInput value={form.longitude} onChange={set("longitude")} placeholder="39.8262" /></Field>
@@ -155,9 +159,13 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
           {/* الخدمات العامة */}
           <div className="bg-white rounded-2xl p-4 space-y-3">
             <h3 className="font-bold text-qibla-primary font-amiri">الخدمات العامة</h3>
-            <Toggle label="مصاحف متوفرة" checked={form.quran_available} onChange={setBool("quran_available")} />
+            <Toggle label="مصلى الرجال" checked={form.has_men_prayer_hall} onChange={setBool("has_men_prayer_hall")} />
+            <Toggle label="مصلى النساء" checked={form.has_women_prayer_hall} onChange={setBool("has_women_prayer_hall")} />
+            <Toggle label="المواقف" checked={form.has_parking} onChange={setBool("has_parking")} />
             <Toggle label="خطبة الجمعة" checked={form.friday_sermon} onChange={setBool("friday_sermon")} />
             <Toggle label="صلاة وخطبة العيد" checked={form.eid_prayer} onChange={setBool("eid_prayer")} />
+            <Toggle label="تحفيظ القرآن" checked={form.quran_memorization} onChange={setBool("quran_memorization")} />
+            <Toggle label="مصاحف متوفرة" checked={form.quran_available} onChange={setBool("quran_available")} />
             <Field label="خدمات إضافية">
               <textarea value={form.additional_services} onChange={set("additional_services")} rows={2} placeholder="..." className="w-full p-3 rounded-lg bg-white border border-gray-200 text-base focus:outline-none focus:border-qibla-gold resize-none" />
             </Field>

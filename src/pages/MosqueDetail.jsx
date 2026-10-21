@@ -109,10 +109,15 @@ export default function MosqueDetail() {
           <ArrowRight size={22} className="text-qibla-primary" />
         </button>
         <div className="absolute bottom-4 right-4 left-4">
+          {mosque.mosque_number && (
+            <span className="inline-block mb-1 px-2 py-0.5 rounded-full bg-white/20 text-white text-xs">
+              رقم {mosque.mosque_number}
+            </span>
+          )}
           <h1 className="text-2xl font-bold text-white font-amiri">{mosque.name}</h1>
           <div className="flex items-center gap-1 text-white/90 text-sm mt-1">
             <MapPin size={14} />
-            <span>{mosque.address || "غير محدد"}</span>
+            <span>{[mosque.district, mosque.address].filter(Boolean).join(" • ") || "غير محدد"}</span>
             <span>•</span>
             <span>{formatDistance(distance)}</span>
           </div>
@@ -186,9 +191,13 @@ export default function MosqueDetail() {
         {/* الخدمات العامة */}
         <div className="bg-white rounded-2xl p-4 border border-gray-100">
           <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-3">الخدمات العامة</h2>
-          <FacilityRow label="مصاحف متوفرة" available={mosque.quran_available} />
+          <FacilityRow label="مصلى الرجال" available={mosque.has_men_prayer_hall} />
+          <FacilityRow label="مصلى النساء" available={mosque.has_women_prayer_hall} />
+          <FacilityRow label="المواقف" available={mosque.has_parking} />
           <FacilityRow label="خطبة الجمعة" available={mosque.friday_sermon} />
           <FacilityRow label="صلاة وخطبة العيد" available={mosque.eid_prayer} />
+          <FacilityRow label="تحفيظ القرآن" available={mosque.quran_memorization} />
+          <FacilityRow label="مصاحف متوفرة" available={mosque.quran_available} />
           {mosque.additional_services && (
             <p className="text-sm text-qibla-muted mt-2 pt-2 border-t border-gray-50">{mosque.additional_services}</p>
           )}

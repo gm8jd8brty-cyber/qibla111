@@ -1,23 +1,22 @@
-import { Accessibility, Car, Droplet, Book, Calendar, Users } from "lucide-react";
+import { Book, Calendar, Car, Users } from "lucide-react";
 
 export const SERVICES = [
-  { key: "quran_available", label: "مصاحف", Icon: Book },
+  { key: "has_men_prayer_hall", label: "مصلى رجال", Icon: Users },
+  { key: "has_women_prayer_hall", label: "مصلى نساء", Icon: Users },
+  { key: "has_parking", label: "مواقف", Icon: Car },
   { key: "friday_sermon", label: "خطبة جمعة", Icon: Calendar },
   { key: "eid_prayer", label: "صلاة عيد", Icon: Calendar },
-  { key: "men_special_needs", label: "وصول للجميع", Icon: Accessibility },
-  { key: "men_parking", label: "مواقف", Icon: Car },
-  { key: "men_wudu_facilities", label: "وضوء", Icon: Droplet },
+  { key: "quran_memorization", label: "تحفيظ قرآن", Icon: Book },
 ];
 
 export default function ServiceBadges({ mosque, size = "sm" }) {
   const active = SERVICES.filter((s) => mosque[s.key]);
-  const hasWomen = (mosque.women_prayer_halls || 0) > 0;
 
   const iconSize = size === "sm" ? 16 : 20;
   const padding = size === "sm" ? "px-2.5 py-1.5" : "px-3 py-2";
   const textSize = size === "sm" ? "text-xs" : "text-sm";
 
-  if (active.length === 0 && !hasWomen)
+  if (active.length === 0)
     return <p className="text-sm text-qibla-muted">لا توجد خدمات مسجّلة</p>;
 
   return (
@@ -34,14 +33,6 @@ export default function ServiceBadges({ mosque, size = "sm" }) {
           </div>
         );
       })}
-      {hasWomen && (
-        <div
-          className={`flex items-center gap-1.5 bg-qibla-bg border border-qibla-gold/30 rounded-lg ${padding}`}
-        >
-          <Users size={iconSize} className="text-qibla-secondary" />
-          <span className={`${textSize} text-qibla-muted font-medium`}>مصلى نساء</span>
-        </div>
-      )}
     </div>
   );
 }

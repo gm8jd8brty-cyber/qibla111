@@ -23,7 +23,7 @@ export default function MosqueList() {
     setLoading(true);
     base44.entities.Mosques.filter(
       search ? { name: { $regex: search, $options: "i" } } : {},
-      { sort: "-updated_date", limit: 100 }
+      { sort: "-updated_date", limit: 300 }
     )
       .then((page) => setMosques(page.items || page))
       .catch(() => setMosques([]))

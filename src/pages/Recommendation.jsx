@@ -28,7 +28,7 @@ export default function Recommendation() {
   }, []);
 
   useEffect(() => {
-    base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 100 })
+    base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 300 })
       .then((page) => setMosques(page.items || page))
       .catch(() => setMosques([]))
       .finally(() => setLoading(false));
