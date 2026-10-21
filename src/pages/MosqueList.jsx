@@ -32,8 +32,8 @@ export default function MosqueList() {
 
   const sorted = [...mosques].sort(
     (a, b) =>
-      getDistance(userLocation.lat, userLocation.lng, a.latitude, a.longitude) -
-      getDistance(userLocation.lat, userLocation.lng, b.latitude, b.longitude)
+      (getDistance(userLocation.lat, userLocation.lng, a.latitude, a.longitude) ?? Infinity) -
+      (getDistance(userLocation.lat, userLocation.lng, b.latitude, b.longitude) ?? Infinity)
   );
 
   return (

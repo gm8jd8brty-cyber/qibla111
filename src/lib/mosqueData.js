@@ -2,7 +2,16 @@
 
 export const USER_DEFAULT_LOCATION = { lat: 21.4225, lng: 39.8262 }; // قرب الكعبة المشرفة
 
+export function hasCoordinates(mosque) {
+  return typeof mosque?.latitude === "number" && typeof mosque?.longitude === "number";
+}
+
+export function formatDistance(distance) {
+  return typeof distance === "number" ? `${distance.toFixed(1)} كم` : "غير محدد";
+}
+
 export function getDistance(lat1, lng1, lat2, lng2) {
+  if ([lat1, lng1, lat2, lng2].some((v) => typeof v !== "number" || Number.isNaN(v))) return null;
   const R = 6371;
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
   const dLng = ((lng2 - lng1) * Math.PI) / 180;
@@ -34,7 +43,7 @@ export function getRecommendation(mosques, userLat, userLng, preferences = {}) {
       const status = getStatus(m);
       const totalCap = getTotalCapacity(m);
       const availabilityScore = (1 - status.ratio) * totalCap;
-      const distanceScore = 1 / (1 + distance);
+      const distanceScore = distance === null ? 0 : 1 / (1 + distance);
       let serviceBonus = 0;
       if (preferences.special_needs && (m.men_special_needs || m.women_special_needs)) serviceBonus += 0.3;
       if (preferences.women_prayer && m.women_prayer_halls > 0) serviceBonus += 0.2;

@@ -28,11 +28,11 @@
     },
     "latitude": {
       "type": "number",
-      "description": "\u062e\u0637 \u0627\u0644\u0639\u0631\u0636"
+      "description": "\u062e\u0637 \u0627\u0644\u0639\u0631\u0636 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)"
     },
     "longitude": {
       "type": "number",
-      "description": "\u062e\u0637 \u0627\u0644\u0637\u0648\u0644"
+      "description": "\u062e\u0637 \u0627\u0644\u0637\u0648\u0644 (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)"
     },
     "capacity_men": {
       "type": "number",
@@ -126,9 +126,7 @@
     }
   },
   "required": [
-    "name",
-    "latitude",
-    "longitude"
+    "name"
   ],
   "rls": {
     "read": {},

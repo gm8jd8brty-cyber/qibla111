@@ -73,8 +73,8 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
   };
 
   const handleSubmit = async () => {
-    if (!form.name.trim() || !form.latitude || !form.longitude) {
-      setError("الرجاء تعبئة اسم المسجد والإحداثيات");
+    if (!form.name.trim()) {
+      setError("الرجاء تعبئة اسم المسجد");
       return;
     }
     setSaving(true);
@@ -82,8 +82,8 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
     try {
       const payload = {
         ...form,
-        latitude: Number(form.latitude),
-        longitude: Number(form.longitude),
+        latitude: form.latitude === "" ? null : Number(form.latitude),
+        longitude: form.longitude === "" ? null : Number(form.longitude),
       };
       let result;
       if (mosque?.id) {
@@ -134,8 +134,8 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
             </Field>
             <Field label="العنوان"><TextInput value={form.address} onChange={set("address")} placeholder="الحي، مكة المكرمة" /></Field>
             <div className="grid grid-cols-2 gap-3">
-              <Field label="خط العرض *"><TextInput value={form.latitude} onChange={set("latitude")} placeholder="21.4225" /></Field>
-              <Field label="خط الطول *"><TextInput value={form.longitude} onChange={set("longitude")} placeholder="39.8262" /></Field>
+              <Field label="خط العرض (اختياري)"><TextInput value={form.latitude} onChange={set("latitude")} placeholder="21.4225" /></Field>
+              <Field label="خط الطول (اختياري)"><TextInput value={form.longitude} onChange={set("longitude")} placeholder="39.8262" /></Field>
             </div>
           </div>
 

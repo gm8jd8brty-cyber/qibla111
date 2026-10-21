@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { MapPin, Navigation, ArrowRight, Check, X } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { base44 } from "@/api/base44Client";
-import { getStatus, getDistance, getTotalCapacity, USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
+import { getStatus, getDistance, getTotalCapacity, USER_DEFAULT_LOCATION, hasCoordinates, formatDistance } from "@/lib/mosqueData";
 import StarRating from "@/components/StarRating";
 import CapacityBar from "@/components/CapacityBar";
 import MapView from "@/components/MapView";
@@ -69,6 +69,7 @@ export default function MosqueDetail() {
 
   const status = getStatus(mosque);
   const totalCapacity = getTotalCapacity(mosque);
+  const hasCoords = hasCoordinates(mosque);
   const distance = getDistance(USER_DEFAULT_LOCATION.lat, USER_DEFAULT_LOCATION.lng, mosque.latitude, mosque.longitude);
   const avgRating =
     ratings.length > 0 ? ratings.reduce((s, r) => s + r.rating, 0) / ratings.length : 0;
@@ -113,16 +114,18 @@ export default function MosqueDetail() {
             <MapPin size={14} />
             <span>{mosque.address || "غير محدد"}</span>
             <span>•</span>
-            <span>{distance.toFixed(1)} كم</span>
+            <span>{formatDistance(distance)}</span>
           </div>
         </div>
       </div>
 
       <div className="p-4 space-y-5">
-        <button onClick={openDirections} className="w-full h-14 bg-qibla-gold text-qibla-primary text-lg font-bold rounded-2xl flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
-          <Navigation size={20} />
-          ابدأ الاتجاهات
-        </button>
+        {hasCoords && (
+          <button onClick={openDirections} className="w-full h-14 bg-qibla-gold text-qibla-primary text-lg font-bold rounded-2xl flex items-center justify-center gap-2 active:scale-[0.98] transition-transform">
+            <Navigation size={20} />
+            ابدأ الاتجاهات
+          </button>
+        )}
 
         {/* الطاقة الاستيعابية */}
         {totalCapacity > 0 && (
@@ -192,12 +195,14 @@ export default function MosqueDetail() {
         </div>
 
         {/* الموقع على الخريطة */}
-        <div className="bg-white rounded-2xl p-4 border border-gray-100">
-          <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-3">الموقع على الخريطة</h2>
-          <div className="h-44 rounded-xl overflow-hidden">
-            <MapView userLocation={{ lat: mosque.latitude, lng: mosque.longitude }} mosques={[mosque]} height="100%" />
+        {hasCoords && (
+          <div className="bg-white rounded-2xl p-4 border border-gray-100">
+            <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-3">الموقع على الخريطة</h2>
+            <div className="h-44 rounded-xl overflow-hidden">
+              <MapView userLocation={{ lat: mosque.latitude, lng: mosque.longitude }} mosques={[mosque]} height="100%" />
+            </div>
           </div>
-        </div>
+        )}
 
         {/* التقييمات */}
         <div className="bg-white rounded-2xl p-4 border border-gray-100">

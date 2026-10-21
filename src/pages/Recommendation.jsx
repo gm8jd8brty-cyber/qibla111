@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Sparkles, Navigation, MapPin, RefreshCw } from "lucide-react";
-import { getRecommendation, USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
+import { getRecommendation, USER_DEFAULT_LOCATION, formatDistance, hasCoordinates } from "@/lib/mosqueData";
 import MosqueCard from "@/components/MosqueCard";
 import { base44 } from "@/api/base44Client";
 
@@ -99,24 +99,26 @@ export default function Recommendation() {
           <MapPin size={14} />
           <span>{best.mosque.address || "غير محدد"}</span>
           <span>•</span>
-          <span>{best.distance.toFixed(1)} كم</span>
+          <span>{formatDistance(best.distance)}</span>
           <span>•</span>
           <span style={{ color: best.status.color }} className="font-bold">{best.status.label}</span>
         </div>
         <p className="text-sm text-qibla-secondary bg-qibla-bg rounded-xl p-3 mb-3 leading-relaxed">
-          أفضل خيار لك الآن: مسجد {best.mosque.name}، يبعد {best.distance.toFixed(1)} كم، وحالته {best.status.label}.
+          أفضل خيار لك الآن: مسجد {best.mosque.name}، وحالته {best.status.label}{typeof best.distance === "number" ? ` (يبعد ${best.distance.toFixed(1)} كم)` : ""}.
         </p>
         <div className="flex gap-2">
           <button onClick={() => navigate(`/mosque/${best.mosque.id}`)} className="flex-1 h-12 bg-qibla-primary text-white rounded-xl font-bold">
             التفاصيل
           </button>
-          <button
-            onClick={() => window.open(`https://www.google.com/maps/dir/?api=1&destination=${best.mosque.latitude},${best.mosque.longitude}`, "_blank")}
-            className="flex-1 h-12 bg-qibla-gold text-qibla-primary rounded-xl font-bold flex items-center justify-center gap-2"
-          >
-            <Navigation size={18} />
-            ابدأ الاتجاهات
-          </button>
+          {hasCoordinates(best.mosque) && (
+            <button
+              onClick={() => window.open(`https://www.google.com/maps/dir/?api=1&destination=${best.mosque.latitude},${best.mosque.longitude}`, "_blank")}
+              className="flex-1 h-12 bg-qibla-gold text-qibla-primary rounded-xl font-bold flex items-center justify-center gap-2"
+            >
+              <Navigation size={18} />
+              ابدأ الاتجاهات
+            </button>
+          )}
         </div>
       </div>
 

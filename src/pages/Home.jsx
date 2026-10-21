@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Search, Navigation, Sparkles, RefreshCw } from "lucide-react";
 import MapView from "@/components/MapView";
 import MosqueCard from "@/components/MosqueCard";
-import { getRecommendation, USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
+import { getRecommendation, USER_DEFAULT_LOCATION, formatDistance } from "@/lib/mosqueData";
 import { base44 } from "@/api/base44Client";
 
 const FILTERS = [
@@ -100,7 +100,7 @@ export default function Home() {
               <div className="flex-1 min-w-0">
                 <p className="text-xs text-qibla-muted">أفضل خيار لك الآن</p>
                 <p className="text-sm font-bold text-qibla-primary truncate">{best.mosque.name}</p>
-                <p className="text-xs text-qibla-muted">{best.distance.toFixed(1)} كم • {best.status.label}</p>
+                <p className="text-xs text-qibla-muted">{formatDistance(best.distance)} • {best.status.label}</p>
               </div>
               <div className="shrink-0 flex items-center gap-1 text-qibla-gold text-sm font-bold">
                 <Navigation size={16} />

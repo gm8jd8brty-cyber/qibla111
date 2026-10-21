@@ -9,7 +9,7 @@ import {
 } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import { getStatus, getTotalCapacity } from "@/lib/mosqueData";
+import { getStatus, getTotalCapacity, USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
 
 function Recenter({ center, zoom }) {
   const map = useMap();
@@ -20,7 +20,14 @@ function Recenter({ center, zoom }) {
 }
 
 export default function MapView({ userLocation, mosques = [], onSelectMosque, height = "100%" }) {
-  const center = [userLocation.lat, userLocation.lng];
+  const hasUserLocation =
+    typeof userLocation?.lat === "number" && typeof userLocation?.lng === "number";
+  const center = hasUserLocation
+    ? [userLocation.lat, userLocation.lng]
+    : [USER_DEFAULT_LOCATION.lat, USER_DEFAULT_LOCATION.lng];
+  const located = mosques.filter(
+    (m) => typeof m.latitude === "number" && typeof m.longitude === "number"
+  );
 
   return (
     <MapContainer
@@ -34,19 +41,21 @@ export default function MapView({ userLocation, mosques = [], onSelectMosque, he
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution="&copy; OpenStreetMap"
       />
-      <CircleMarker
-        center={center}
-        radius={10}
-        pathOptions={{
-          color: "#0D3B2E",
-          fillColor: "#135D48",
-          fillOpacity: 0.7,
-          weight: 3,
-        }}
-      >
-        <Popup>موقعك الحالي</Popup>
-      </CircleMarker>
-      {mosques.map((m) => {
+      {hasUserLocation && (
+        <CircleMarker
+          center={center}
+          radius={10}
+          pathOptions={{
+            color: "#0D3B2E",
+            fillColor: "#135D48",
+            fillOpacity: 0.7,
+            weight: 3,
+          }}
+        >
+          <Popup>موقعك الحالي</Popup>
+        </CircleMarker>
+      )}
+      {located.map((m) => {
         const status = getStatus(m);
         const total = getTotalCapacity(m);
         const icon = L.divIcon({
