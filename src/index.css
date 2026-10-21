@@ -90,5 +90,41 @@
     @apply bg-background text-foreground font-body;
     font-size: 18px;
     direction: rtl;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+
+  html {
+    overscroll-behavior-y: none;
+  }
+
+  /* منع التحديد غير المرغوب فيه في عناصر الواجهة */
+  header,
+  nav,
+  button,
+  a,
+  img,
+  label {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* استثناء حقول الإدخال والنص القابل للتحرير */
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  /* حاويات التمرير: منع التمرير الارتدادي */
+  [class*="overflow-y-auto"],
+  [class*="overflow-auto"],
+  [class*="overflow-scroll"] {
+    overscroll-behavior-y: none;
+    -webkit-overflow-scrolling: touch;
   }
 }

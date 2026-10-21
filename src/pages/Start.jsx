@@ -29,7 +29,10 @@ export default function Start() {
         </div>
 
         {/* زر البداية */}
-        <div className="absolute bottom-0 left-0 right-0 p-6 pb-10">
+        <div
+          className="absolute bottom-0 left-0 right-0 p-6"
+          style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 2.5rem)" }}
+        >
           <button
             onClick={() => navigate("/home")}
             className="w-full h-14 bg-qibla-gold text-qibla-primary text-lg font-bold rounded-2xl shadow-lg active:scale-[0.98] transition-transform"

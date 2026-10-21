@@ -1,7 +1,8 @@
+import { useEffect } from "react";
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
@@ -16,6 +17,12 @@ import Saved from '@/pages/Saved';
 import Admin from '@/pages/Admin';
 import GoogleMosques from '@/pages/GoogleMosques';
 import MosqueManagement from '@/pages/MosqueManagement';
+import Settings from '@/pages/Settings';
+import Login from '@/pages/Login';
+import Register from '@/pages/Register';
+import ForgotPassword from '@/pages/ForgotPassword';
+import ResetPassword from '@/pages/ResetPassword';
+import ProtectedRoute from '@/components/ProtectedRoute';
 import Layout from '@/components/Layout';
 
 const AuthenticatedApp = () => {
@@ -46,6 +53,10 @@ const AuthenticatedApp = () => {
     <Routes>
       {/* Add your page Route elements here */}
       <Route path="/" element={<Start />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
       <Route element={<Layout />}>
         <Route path="/home" element={<Home />} />
         <Route path="/mosques" element={<MosqueList />} />
@@ -55,6 +66,13 @@ const AuthenticatedApp = () => {
         <Route path="/admin" element={<Admin />} />
         <Route path="/google-mosques" element={<GoogleMosques />} />
         <Route path="/mosque-management" element={<MosqueManagement />} />
+        <Route
+          element={
+            <ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />
+          }
+        >
+          <Route path="/settings" element={<Settings />} />
+        </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
@@ -63,6 +81,17 @@ const AuthenticatedApp = () => {
 
 
 function App() {
+  // مزامنة الوضع الداكن مع تفضيل النظام
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const applyTheme = (isDark) => {
+      document.documentElement.classList.toggle("dark", isDark);
+    };
+    applyTheme(mediaQuery.matches);
+    const handleChange = (event) => applyTheme(event.matches);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
 
   return (
     <AuthProvider>
