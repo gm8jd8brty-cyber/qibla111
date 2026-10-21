@@ -177,7 +177,6 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
             <Field label="عدد المصليات"><TextInput type="number" value={form.men_prayer_halls} onChange={setNum("men_prayer_halls")} /></Field>
             <Toggle label="مرافق الوضوء" checked={form.men_wudu_facilities} onChange={setBool("men_wudu_facilities")} />
             <Field label="عدد دورات المياه"><TextInput type="number" value={form.men_bathrooms} onChange={setNum("men_bathrooms")} /></Field>
-            <Toggle label="مواقف السيارات" checked={form.men_parking} onChange={setBool("men_parking")} />
             <Toggle label="خدمات ذوي الاحتياجات الخاصة" checked={form.men_special_needs} onChange={setBool("men_special_needs")} />
           </div>
 
@@ -187,7 +186,6 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
             <Field label="عدد المصليات"><TextInput type="number" value={form.women_prayer_halls} onChange={setNum("women_prayer_halls")} /></Field>
             <Toggle label="مرافق الوضوء" checked={form.women_wudu_facilities} onChange={setBool("women_wudu_facilities")} />
             <Field label="عدد دورات المياه"><TextInput type="number" value={form.women_bathrooms} onChange={setNum("women_bathrooms")} /></Field>
-            <Toggle label="مواقف السيارات" checked={form.women_parking} onChange={setBool("women_parking")} />
             <Toggle label="خدمات ذوي الاحتياجات الخاصة" checked={form.women_special_needs} onChange={setBool("women_special_needs")} />
           </div>
 
