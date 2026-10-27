@@ -56,17 +56,17 @@ const AuthenticatedApp = () => {
     <Suspense fallback={<PageLoader />}>
       <Routes>
       {/* Add your page Route elements here */}
+      <Route path="/" element={<Start />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
-      {/* تسجيل الدخول إجباري لكل شاشات التطبيق */}
+      {/* الشاشة الأولى مفتوحة، وتسجيل الدخول مطلوب بعدها */}
       <Route
         element={
           <ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />
         }
       >
-        <Route path="/" element={<Start />} />
         <Route element={<Layout />}>
           <Route path="/home" element={<Home />} />
           <Route path="/mosques" element={<MosqueList />} />
