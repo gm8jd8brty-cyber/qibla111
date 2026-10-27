@@ -34,7 +34,7 @@ export default function Start() {
           style={{ paddingBottom: "calc(env(safe-area-inset-bottom) + 2.5rem)" }}
         >
           <button
-            onClick={() => navigate("/home")}
+            onClick={() => navigate("/login")}
             className="w-full h-14 bg-qibla-gold text-qibla-primary text-lg font-bold rounded-2xl shadow-lg active:scale-[0.98] transition-transform"
           >
             ابحث عن أقرب مسجد
