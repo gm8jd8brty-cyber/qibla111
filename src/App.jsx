@@ -56,25 +56,26 @@ const AuthenticatedApp = () => {
     <Suspense fallback={<PageLoader />}>
       <Routes>
       {/* Add your page Route elements here */}
-      <Route path="/" element={<Start />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
-      <Route element={<Layout />}>
-        <Route path="/home" element={<Home />} />
-        <Route path="/mosques" element={<MosqueList />} />
-        <Route path="/recommendation" element={<Recommendation />} />
-        <Route path="/saved" element={<Saved />} />
-        <Route path="/mosque/:id" element={<MosqueDetail />} />
-        <Route path="/admin" element={<Admin />} />
-        <Route path="/google-mosques" element={<GoogleMosques />} />
-        <Route path="/mosque-management" element={<MosqueManagement />} />
-        <Route
-          element={
-            <ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />
-          }
-        >
+      {/* تسجيل الدخول إجباري لكل شاشات التطبيق */}
+      <Route
+        element={
+          <ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />
+        }
+      >
+        <Route path="/" element={<Start />} />
+        <Route element={<Layout />}>
+          <Route path="/home" element={<Home />} />
+          <Route path="/mosques" element={<MosqueList />} />
+          <Route path="/recommendation" element={<Recommendation />} />
+          <Route path="/saved" element={<Saved />} />
+          <Route path="/mosque/:id" element={<MosqueDetail />} />
+          <Route path="/admin" element={<Admin />} />
+          <Route path="/google-mosques" element={<GoogleMosques />} />
+          <Route path="/mosque-management" element={<MosqueManagement />} />
           <Route path="/settings" element={<Settings />} />
         </Route>
       </Route>
