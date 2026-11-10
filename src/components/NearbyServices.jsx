@@ -71,7 +71,7 @@ export default function NearbyServices({ mosqueId }) {
   };
 
   return (
-    <div className="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-gray-100 dark:border-zinc-800">
+    <div className="bg-white rounded-2xl p-4 border border-gray-100">
       <div className="flex items-center gap-2 mb-3">
         <Wrench size={20} className="text-qibla-gold" />
         <h2 className="text-lg font-bold text-qibla-primary font-amiri">خدمات حول المسجد</h2>
@@ -92,7 +92,7 @@ export default function NearbyServices({ mosqueId }) {
               {isAdmin && (
                 <button
                   onClick={() => removeService(s.id)}
-                  className="w-11 h-11 rounded-full bg-white dark:bg-zinc-800 flex items-center justify-center text-red-400"
+                  className="w-11 h-11 rounded-full bg-white flex items-center justify-center text-red-400"
                   aria-label="حذف الخدمة"
                 >
                   <Trash2 size={16} />
@@ -110,13 +110,13 @@ export default function NearbyServices({ mosqueId }) {
             value={form.service_name}
             onChange={(e) => setForm({ ...form, service_name: e.target.value })}
             placeholder="اسم الخدمة (مثال: بقالة)"
-            className="w-full h-11 px-3 rounded-lg bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-base focus:outline-none focus:border-qibla-gold"
+            className="w-full h-11 px-3 rounded-lg bg-white border border-gray-200 text-base focus:outline-none focus:border-qibla-gold"
           />
           <input
             value={form.service_type}
             onChange={(e) => setForm({ ...form, service_type: e.target.value })}
             placeholder="نوع الخدمة (مثال: خدمات تجارية)"
-            className="w-full h-11 px-3 rounded-lg bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-base focus:outline-none focus:border-qibla-gold"
+            className="w-full h-11 px-3 rounded-lg bg-white border border-gray-200 text-base focus:outline-none focus:border-qibla-gold"
           />
           <button
             onClick={addService}

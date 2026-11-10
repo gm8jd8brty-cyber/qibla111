@@ -11,17 +11,16 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
-  			// ألوان الهوية تُقرأ من متغيرات CSS لتتبدّل تلقائياً مع الوضع الفاتح والداكن
   			qibla: {
-  				bg: 'rgb(var(--qibla-bg) / <alpha-value>)',
-  				surface: 'rgb(var(--qibla-surface) / <alpha-value>)',
-  				primary: 'rgb(var(--qibla-primary) / <alpha-value>)',
-  				secondary: 'rgb(var(--qibla-secondary) / <alpha-value>)',
-  				gold: 'rgb(var(--qibla-gold) / <alpha-value>)',
-  				muted: 'rgb(var(--qibla-muted) / <alpha-value>)',
-  				available: 'rgb(var(--qibla-available) / <alpha-value>)',
-  				moderate: 'rgb(var(--qibla-moderate) / <alpha-value>)',
-  				full: 'rgb(var(--qibla-full) / <alpha-value>)',
+  				bg: '#F4F6F4',
+  				surface: '#FFFFFF',
+  				primary: '#0D3B2E',
+  				secondary: '#135D48',
+  				gold: '#C5A059',
+  				muted: '#5A6B65',
+  				available: '#2E7D32',
+  				moderate: '#ED6C02',
+  				full: '#D32F2F',
   			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',

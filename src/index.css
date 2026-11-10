@@ -41,16 +41,6 @@
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
-    /* ألوان هوية قِبلة (قنوات RGB) للوضع الفاتح */
-    --qibla-bg: 244 246 244;
-    --qibla-surface: 255 255 255;
-    --qibla-primary: 13 59 46;
-    --qibla-secondary: 19 93 72;
-    --qibla-gold: 197 160 89;
-    --qibla-muted: 90 107 101;
-    --qibla-available: 46 125 50;
-    --qibla-moderate: 237 108 2;
-    --qibla-full: 211 47 47;
   }
 
   .dark {
@@ -86,16 +76,6 @@
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
     --sidebar-ring: 217.2 91.2% 59.8%;
-    /* ألوان هوية قِبلة (قنوات RGB) للوضع الداكن */
-    --qibla-bg: 12 20 17;
-    --qibla-surface: 24 24 27;
-    --qibla-primary: 226 238 232;
-    --qibla-secondary: 174 208 193;
-    --qibla-gold: 214 182 112;
-    --qibla-muted: 160 174 167;
-    --qibla-available: 102 187 106;
-    --qibla-moderate: 245 166 66;
-    --qibla-full: 239 106 106;
   }
 }
 
@@ -157,10 +137,4 @@
 
 [data-vaul-drawer] {
   z-index: 3000 !important;
-}
-
-/* في الوضع الداكن تصبح ألوان الهوية فاتحة، لذا يُضبط لون النص فوقها ليبقى واضحاً */
-.dark .bg-qibla-primary,
-.dark .bg-qibla-gold {
-  color: rgb(var(--qibla-bg));
 }
