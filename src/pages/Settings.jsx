@@ -51,7 +51,7 @@ export default function Settings() {
 
   return (
     <div className="h-full overflow-y-auto">
-      <header className="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3">
+      <header className="sticky top-0 z-10 bg-white dark:bg-zinc-900 border-b border-gray-100 dark:border-zinc-800 px-4 py-3 flex items-center gap-3">
         <button
           onClick={() => navigate(-1)}
           className="w-10 h-10 rounded-full bg-qibla-bg flex items-center justify-center"
@@ -64,7 +64,7 @@ export default function Settings() {
 
       <div className="p-4 space-y-5">
         {/* الحساب */}
-        <div className="bg-white rounded-2xl p-4 border border-gray-100">
+        <div className="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-gray-100 dark:border-zinc-800">
           <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-3">الحساب</h2>
           {loading ? (
             <p className="text-sm text-qibla-muted">جاري التحميل...</p>
@@ -87,7 +87,7 @@ export default function Settings() {
         </div>
 
         {/* حذف الحساب */}
-        <div className="bg-white rounded-2xl p-4 border border-red-100">
+        <div className="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-red-100 dark:border-red-900/60">
           <div className="flex items-center gap-2 mb-2">
             <AlertTriangle size={18} className="text-qibla-full" />
             <h2 className="text-lg font-bold text-qibla-primary font-amiri">حذف الحساب</h2>

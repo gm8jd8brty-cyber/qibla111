@@ -13,7 +13,7 @@ const MOSQUE_IMG = "https://media.base44.com/images/public/6aa1100ce2c8d36445739
 
 function FacilityRow({ label, available, icon }) {
   return (
-    <div className="flex items-center justify-between py-1.5 border-b border-gray-50 last:border-0">
+    <div className="flex items-center justify-between py-1.5 border-b border-gray-50 dark:border-zinc-800 last:border-0">
       <span className="text-sm text-qibla-muted">{label}</span>
       {available ? (
         <Check size={18} className="text-qibla-available" />
@@ -33,6 +33,7 @@ export default function MosqueDetail() {
   const [ratings, setRatings] = useState([]);
   const [newRating, setNewRating] = useState({ user_name: "", rating: 5, comment: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [ratingError, setRatingError] = useState("");
 
   useEffect(() => {
     setLoading(true);
@@ -78,18 +79,28 @@ export default function MosqueDetail() {
 
   const submitRating = async () => {
     if (!newRating.user_name.trim() || !newRating.comment.trim()) return;
+    const payload = {
+      mosque_id: id,
+      user_name: newRating.user_name,
+      rating: newRating.rating,
+      comment: newRating.comment,
+    };
+    // عرض المراجعة فوراً قبل تأكيد الطلب (Optimistic UI)
+    const draft = { ...payload, id: `temp-${Date.now()}` };
+    setRatings((prev) => [draft, ...prev]);
+    setNewRating({ user_name: "", rating: 5, comment: "" });
+    setRatingError("");
     setSubmitting(true);
     try {
-      const created = await base44.entities.UserRatings.create({
-        mosque_id: id,
-        user_name: newRating.user_name,
-        rating: newRating.rating,
-        comment: newRating.comment,
-      });
-      setRatings((prev) => [created, ...prev]);
-      setNewRating({ user_name: "", rating: 5, comment: "" });
-    } catch {
-      // الخطأ يظهر عبر السلوك الافتراضي
+      const created = await base44.entities.UserRatings.create(payload);
+      setRatings((prev) => prev.map((r) => (r.id === draft.id ? created : r)));
+    } catch (err) {
+      // التراجع عن العرض المؤقت وإعادة بيانات النموذج عند فشل الطلب
+      setRatings((prev) => prev.filter((r) => r.id !== draft.id));
+      setNewRating({ user_name: payload.user_name, rating: payload.rating, comment: payload.comment });
+      setRatingError(
+        err?.response?.data?.error || err?.message || "تعذّر إرسال المراجعة، حاول مرة أخرى"
+      );
     } finally {
       setSubmitting(false);
     }
@@ -107,7 +118,7 @@ export default function MosqueDetail() {
       <div className="relative h-52 shrink-0">
         <Image src={MOSQUE_IMG} fittingType="fill" className="w-full h-full" />
         <div className="absolute inset-0 bg-gradient-to-t from-qibla-primary/90 via-qibla-primary/30 to-transparent" />
-        <button onClick={() => navigate(-1)} className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 backdrop-blur flex items-center justify-center" aria-label="رجوع">
+        <button onClick={() => navigate(-1)} className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/80 dark:bg-zinc-800/80 backdrop-blur flex items-center justify-center" aria-label="رجوع">
           <ArrowRight size={22} className="text-qibla-primary" />
         </button>
         <div className="absolute bottom-4 right-4 left-4">
@@ -146,7 +157,7 @@ export default function MosqueDetail() {
 
         {/* الطاقة الاستيعابية */}
         {totalCapacity > 0 && (
-          <div className="bg-white rounded-2xl p-4 border border-gray-100">
+          <div className="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-gray-100 dark:border-zinc-800">
             <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-3">الطاقة الاستيعابية</h2>
             <div className="flex justify-between text-sm text-qibla-muted mb-2">
               <span>الطاقة الكلية: {totalCapacity.toLocaleString("en-US")} مصلٍ</span>
@@ -163,7 +174,7 @@ export default function MosqueDetail() {
         )}
 
         {/* مرافق الرجال */}
-        <div className="bg-white rounded-2xl p-4 border border-gray-100">
+        <div className="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-gray-100 dark:border-zinc-800">
           <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-3">مرافق الرجال</h2>
           <div className="grid grid-cols-2 gap-3 mb-3">
             <div className="p-2 rounded-lg bg-qibla-bg text-center">
@@ -181,7 +192,7 @@ export default function MosqueDetail() {
         </div>
 
         {/* مرافق النساء */}
-        <div className="bg-white rounded-2xl p-4 border border-gray-100">
+        <div className="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-gray-100 dark:border-zinc-800">
           <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-3">مرافق النساء</h2>
           <div className="grid grid-cols-2 gap-3 mb-3">
             <div className="p-2 rounded-lg bg-qibla-bg text-center">
@@ -199,7 +210,7 @@ export default function MosqueDetail() {
         </div>
 
         {/* الخدمات العامة */}
-        <div className="bg-white rounded-2xl p-4 border border-gray-100">
+        <div className="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-gray-100 dark:border-zinc-800">
           <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-3">الخدمات العامة</h2>
           <FacilityRow label="مصلى الرجال" available={mosque.has_men_prayer_hall} />
           <FacilityRow label="مصلى النساء" available={mosque.has_women_prayer_hall} />
@@ -209,7 +220,7 @@ export default function MosqueDetail() {
           <FacilityRow label="تحفيظ القرآن" available={mosque.quran_memorization} />
           <FacilityRow label="مصاحف متوفرة" available={mosque.quran_available} />
           {mosque.additional_services && (
-            <p className="text-sm text-qibla-muted mt-2 pt-2 border-t border-gray-50 select-text">{mosque.additional_services}</p>
+            <p className="text-sm text-qibla-muted mt-2 pt-2 border-t border-gray-50 dark:border-zinc-800 select-text">{mosque.additional_services}</p>
           )}
         </div>
 
@@ -218,7 +229,7 @@ export default function MosqueDetail() {
 
         {/* الموقع على الخريطة */}
         {hasCoords && (
-          <div className="bg-white rounded-2xl p-4 border border-gray-100">
+          <div className="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-gray-100 dark:border-zinc-800">
             <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-3">الموقع على الخريطة</h2>
             <div className="h-44 rounded-xl overflow-hidden">
               <MapView userLocation={{ lat: mosque.latitude, lng: mosque.longitude }} mosques={[mosque]} height="100%" />
@@ -227,7 +238,7 @@ export default function MosqueDetail() {
         )}
 
         {/* التقييمات */}
-        <div className="bg-white rounded-2xl p-4 border border-gray-100">
+        <div className="bg-white dark:bg-zinc-900 rounded-2xl p-4 border border-gray-100 dark:border-zinc-800">
           <div className="flex items-center justify-between mb-3">
             <h2 className="text-lg font-bold text-qibla-primary font-amiri">التقييمات والمراجعات</h2>
             {avgRating > 0 && (
@@ -243,7 +254,7 @@ export default function MosqueDetail() {
               value={newRating.user_name}
               onChange={(e) => setNewRating({ ...newRating, user_name: e.target.value })}
               placeholder="اسمك"
-              className="w-full h-11 px-3 rounded-lg bg-white border border-gray-200 text-base focus:outline-none focus:border-qibla-gold"
+              className="w-full h-11 px-3 rounded-lg bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-base focus:outline-none focus:border-qibla-gold"
             />
             <div className="flex items-center gap-2">
               <span className="text-sm text-qibla-muted">تقييمك:</span>
@@ -254,8 +265,9 @@ export default function MosqueDetail() {
               onChange={(e) => setNewRating({ ...newRating, comment: e.target.value })}
               placeholder="اكتب مراجعتك..."
               rows={3}
-              className="w-full p-3 rounded-lg bg-white border border-gray-200 text-base focus:outline-none focus:border-qibla-gold resize-none"
+              className="w-full p-3 rounded-lg bg-white dark:bg-zinc-800 border border-gray-200 dark:border-zinc-700 text-base focus:outline-none focus:border-qibla-gold resize-none"
             />
+            {ratingError && <p className="text-sm text-red-600">{ratingError}</p>}
             <button
               onClick={submitRating}
               disabled={submitting || !newRating.user_name.trim() || !newRating.comment.trim()}
@@ -270,7 +282,7 @@ export default function MosqueDetail() {
           ) : (
             <div className="space-y-3">
               {ratings.map((r) => (
-                <div key={r.id} className="p-3 rounded-xl border border-gray-100">
+                <div key={r.id} className="p-3 rounded-xl border border-gray-100 dark:border-zinc-800">
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-bold text-qibla-primary">{r.user_name || "مستخدم"}</span>
                     <StarRating value={r.rating} size={14} />
