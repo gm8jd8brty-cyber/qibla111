@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Navigation, Share2, Check } from "lucide-react";
-import { getStatus, getTotalCapacity, formatDistance } from "@/lib/mosqueData";
+import { getStatus, getTotalCapacity, getMosqueTypeMarker, formatDistance } from "@/lib/mosqueData";
 import { directionsUrl, mosqueShareUrl, shareText } from "@/lib/share";
 import { SERVICES } from "@/components/ServiceBadges";
 
@@ -9,6 +9,7 @@ export default function MosqueMapPopup({ mosque, distance }) {
   const navigate = useNavigate();
   const [shareState, setShareState] = useState("idle");
   const status = getStatus(mosque);
+  const type = getMosqueTypeMarker(mosque);
   const total = getTotalCapacity(mosque);
   const services = SERVICES.filter((s) => mosque[s.key]).map((s) => s.label);
 
@@ -25,8 +26,15 @@ export default function MosqueMapPopup({ mosque, distance }) {
     <div dir="rtl" className="text-right" style={{ fontFamily: "Tajawal, sans-serif", minWidth: 210 }}>
       <p className="text-sm font-bold text-qibla-primary leading-tight">{mosque.name}</p>
       <div className="flex flex-wrap items-center gap-1 mt-1">
-        <span className="text-[11px] px-2 py-0.5 rounded-full bg-qibla-bg text-qibla-muted">
-          {mosque.mosque_type || "غير مصنف"}
+        <span
+          className="text-[11px] px-2 py-0.5 rounded-full font-bold border"
+          style={{
+            backgroundColor: type.bg,
+            color: type.text,
+            borderColor: type.border,
+          }}
+        >
+          {type.label}
         </span>
         <span
           className="text-[11px] px-2 py-0.5 rounded-full text-white font-bold"

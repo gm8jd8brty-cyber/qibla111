@@ -3,7 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { MapPin, Navigation, ArrowRight, Check, X } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { base44 } from "@/api/base44Client";
-import { getStatus, getDistance, getTotalCapacity, USER_DEFAULT_LOCATION, hasCoordinates, formatDistance } from "@/lib/mosqueData";
+import { getStatus, getDistance, getTotalCapacity, getMosqueTypeMarker, USER_DEFAULT_LOCATION, hasCoordinates, formatDistance } from "@/lib/mosqueData";
 import StarRating from "@/components/StarRating";
 import CapacityBar from "@/components/CapacityBar";
 import MapView from "@/components/MapView";
@@ -69,6 +69,7 @@ export default function MosqueDetail() {
   }
 
   const status = getStatus(mosque);
+  const typeMarker = getMosqueTypeMarker(mosque);
   const totalCapacity = getTotalCapacity(mosque);
   const hasCoords = hasCoordinates(mosque);
   const distance = getDistance(USER_DEFAULT_LOCATION.lat, USER_DEFAULT_LOCATION.lng, mosque.latitude, mosque.longitude);
@@ -110,6 +111,16 @@ export default function MosqueDetail() {
           <ArrowRight size={22} className="text-qibla-primary" />
         </button>
         <div className="absolute bottom-4 right-4 left-4">
+          <span
+            className="inline-block mb-1 ml-1 px-2 py-0.5 rounded-full text-xs font-bold border"
+            style={{
+              backgroundColor: typeMarker.bg,
+              color: typeMarker.text,
+              borderColor: typeMarker.border,
+            }}
+          >
+            {typeMarker.label}
+          </span>
           {mosque.mosque_number && (
             <span className="inline-block mb-1 px-2 py-0.5 rounded-full bg-white/20 text-white text-xs">
               رقم {mosque.mosque_number}

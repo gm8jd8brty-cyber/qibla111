@@ -1,4 +1,5 @@
 // أدوات مساعدة للتعامل مع بيانات المساجد من قاعدة البيانات
+import { MOSQUE_TYPE_MARKERS } from "@/lib/mapIcons";
 
 export const USER_DEFAULT_LOCATION = { lat: 21.4225, lng: 39.8262 }; // قرب الكعبة المشرفة
 
@@ -10,6 +11,11 @@ export function getMosqueTypeKey(mosque) {
   if (type === "جامع كبير") return "grand";
   if (type === "جامع") return "jami";
   return "small";
+}
+
+// رمز ولون تصنيف المسجد
+export function getMosqueTypeMarker(mosque) {
+  return MOSQUE_TYPE_MARKERS[getMosqueTypeKey(mosque)] || MOSQUE_TYPE_MARKERS.small;
 }
 
 export function hasCoordinates(mosque) {

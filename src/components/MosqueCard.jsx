@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import { MapPin, Heart } from "lucide-react";
-import { getStatus, getDistance, getTotalCapacity } from "@/lib/mosqueData";
+import { getStatus, getDistance, getTotalCapacity, getMosqueTypeMarker } from "@/lib/mosqueData";
 import ServiceBadges from "./ServiceBadges";
 import CapacityBar from "./CapacityBar";
 import { useSavedMosques } from "@/hooks/useSavedMosques";
 
 export default function MosqueCard({ mosque, userLocation, compact = false }) {
   const status = getStatus(mosque);
+  const type = getMosqueTypeMarker(mosque);
   const totalCapacity = getTotalCapacity(mosque);
   const distance = userLocation
     ? getDistance(userLocation.lat, userLocation.lng, mosque.latitude, mosque.longitude)
@@ -21,6 +22,12 @@ export default function MosqueCard({ mosque, userLocation, compact = false }) {
           <h3 className="text-lg font-bold text-qibla-primary font-amiri leading-tight">
             {mosque.name}
           </h3>
+          <span
+            className="inline-block mt-1 px-2 py-0.5 rounded-full text-[11px] font-bold border"
+            style={{ backgroundColor: type.bg, color: type.text, borderColor: type.border }}
+          >
+            {type.label}
+          </span>
           <div className="flex items-center gap-1 text-sm text-qibla-muted mt-1">
             <MapPin size={14} className="shrink-0" />
             <span className="truncate select-text">{mosque.address || "غير محدد"}</span>
