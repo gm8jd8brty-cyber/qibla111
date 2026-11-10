@@ -20,7 +20,7 @@ export default function PullToRefresh({ onRefresh, className, children }) {
           transition: dragging ? "none" : "transform 220ms ease, opacity 220ms ease",
         }}
       >
-        <span className="mt-1 w-9 h-9 rounded-full bg-white border border-gray-100 shadow-md flex items-center justify-center">
+        <span className="mt-1 w-9 h-9 rounded-full bg-qibla-surface border border-gray-100 shadow-md flex items-center justify-center">
           <RefreshCw
             size={18}
             className={cn("text-qibla-gold", refreshing && "animate-spin")}

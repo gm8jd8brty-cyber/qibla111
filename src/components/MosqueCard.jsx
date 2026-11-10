@@ -16,7 +16,7 @@ export default function MosqueCard({ mosque, userLocation, compact = false }) {
   const saved = isSaved(mosque.id);
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm hover:shadow-md transition-shadow">
+    <div className="bg-qibla-surface rounded-2xl border border-gray-100 p-4 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex items-start justify-between gap-2 mb-2">
         <Link to={`/mosque/${mosque.id}`} className="flex-1 min-w-0">
           <h3 className="text-lg font-bold text-qibla-primary font-amiri leading-tight">

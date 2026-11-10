@@ -52,7 +52,7 @@ export default function MosqueManagement() {
   return (
     <div className="h-full overflow-y-auto p-4 space-y-4">
       <div className="flex items-center gap-2 pt-2">
-        <button onClick={() => navigate("/admin")} className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm" aria-label="رجوع">
+        <button onClick={() => navigate("/admin")} className="w-10 h-10 rounded-full bg-qibla-surface flex items-center justify-center shadow-sm" aria-label="رجوع">
           <ArrowRight size={20} className="text-qibla-primary" />
         </button>
         <h1 className="text-2xl font-bold text-qibla-primary font-amiri">إدارة المساجد</h1>
@@ -77,7 +77,7 @@ export default function MosqueManagement() {
       ) : (
         <div className="space-y-3">
           {mosques.map((m) => (
-            <div key={m.id} className="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm">
+            <div key={m.id} className="bg-qibla-surface rounded-2xl border border-gray-100 p-4 shadow-sm">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <h3 className="text-lg font-bold text-qibla-primary font-amiri">
@@ -127,7 +127,7 @@ export default function MosqueManagement() {
       {confirmDelete && (
         <div className="fixed inset-0 z-[2000] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-black/40" onClick={() => setConfirmDelete(null)} />
-          <div className="relative bg-white rounded-2xl p-6 max-w-sm w-full text-center">
+          <div className="relative bg-qibla-surface rounded-2xl p-6 max-w-sm w-full text-center">
             <h3 className="text-lg font-bold text-qibla-primary mb-2">تأكيد الحذف</h3>
             <p className="text-sm text-qibla-muted mb-5">هل أنت متأكد من حذف «{confirmDelete.name}»؟ لا يمكن التراجع عن هذا الإجراء.</p>
             <div className="flex gap-3">

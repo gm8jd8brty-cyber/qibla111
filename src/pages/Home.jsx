@@ -87,7 +87,7 @@ export default function Home() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="ابحث باسم المسجد أو المنطقة"
-            className="w-full h-12 pr-11 pl-4 rounded-2xl bg-white border border-gray-200 text-base text-qibla-primary placeholder:text-qibla-muted focus:outline-none focus:border-qibla-gold"
+            className="w-full h-12 pr-11 pl-4 rounded-2xl bg-qibla-surface border border-gray-200 text-base text-qibla-primary placeholder:text-qibla-muted focus:outline-none focus:border-qibla-gold"
           />
         </div>
         <div className="flex gap-2 mt-3 overflow-x-auto pb-1">
@@ -98,7 +98,7 @@ export default function Home() {
               className={`shrink-0 h-9 px-4 rounded-full text-sm font-medium border transition-colors ${
                 activeFilters.includes(f.key)
                   ? "bg-qibla-primary text-white border-qibla-primary"
-                  : "bg-white text-qibla-muted border-gray-200"
+                  : "bg-qibla-surface text-qibla-muted border-gray-200"
               }`}
             >
               {f.label}
@@ -128,7 +128,7 @@ export default function Home() {
           <div className="absolute bottom-3 left-3 right-3 z-[500]">
             <button
               onClick={() => navigate(`/mosque/${best.mosque.id}`)}
-              className="w-full flex items-center gap-3 bg-white/90 backdrop-blur-md rounded-2xl p-3 shadow-lg border border-qibla-gold/40 text-right"
+              className="w-full flex items-center gap-3 bg-qibla-surface/90 backdrop-blur-md rounded-2xl p-3 shadow-lg border border-qibla-gold/40 text-right"
             >
               <div className="shrink-0 w-10 h-10 rounded-full bg-qibla-gold/15 flex items-center justify-center">
                 <Sparkles size={20} className="text-qibla-gold" />

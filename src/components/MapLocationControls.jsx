@@ -43,7 +43,7 @@ export default function MapLocationControls({ getLocation }) {
   };
 
   const buttonClass =
-    "h-11 px-3 flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur shadow-md border border-qibla-gold/40 text-xs font-bold text-qibla-primary active:scale-95 transition-transform disabled:opacity-60";
+    "h-11 px-3 flex items-center gap-1.5 rounded-full bg-qibla-surface/95 backdrop-blur shadow-md border border-qibla-gold/40 text-xs font-bold text-qibla-primary active:scale-95 transition-transform disabled:opacity-60";
 
   return (
     <div className="flex flex-col items-end gap-2">

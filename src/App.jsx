@@ -10,6 +10,7 @@ import ScrollToTop from './components/ScrollToTop';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import Layout from '@/components/Layout';
 import PageLoader from '@/components/PageLoader';
+import { applyTheme, readTheme } from '@/hooks/useTheme';
 
 // Add page imports here
 // تحميل مؤجّل للشاشات لتقليل حجم الرسم الأول
@@ -87,16 +88,9 @@ const AuthenticatedApp = () => {
 
 
 function App() {
-  // مزامنة الوضع الداكن مع تفضيل النظام
+  // تطبيق الوضع المختار من زر الوضع الداكن عند تشغيل التطبيق
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-    const applyTheme = (isDark) => {
-      document.documentElement.classList.toggle("dark", isDark);
-    };
-    applyTheme(mediaQuery.matches);
-    const handleChange = (event) => applyTheme(event.matches);
-    mediaQuery.addEventListener("change", handleChange);
-    return () => mediaQuery.removeEventListener("change", handleChange);
+    applyTheme(readTheme());
   }, []);
 
   return (

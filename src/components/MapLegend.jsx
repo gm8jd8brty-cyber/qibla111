@@ -2,7 +2,7 @@ import { MOSQUE_TYPE_MARKERS, TYPE_MARKER_ORDER } from "@/lib/mapIcons";
 
 export default function MapLegend() {
   return (
-    <div className="flex items-center justify-center gap-4 px-4 py-2 bg-white border-b border-gray-100">
+    <div className="flex items-center justify-center gap-4 px-4 py-2 bg-qibla-surface border-b border-gray-100">
       {TYPE_MARKER_ORDER.map((key) => {
         const marker = MOSQUE_TYPE_MARKERS[key];
         return (

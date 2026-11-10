@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, Mail, Trash2, User, AlertTriangle } from "lucide-react";
+import { ArrowRight, Mail, Trash2, User, AlertTriangle, Moon, Sun } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { goBack } from "@/lib/navigation";
+import useTheme from "@/hooks/useTheme";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -19,6 +21,7 @@ export default function Settings() {
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     base44.auth
@@ -51,9 +54,9 @@ export default function Settings() {
 
   return (
     <div className="h-full overflow-y-auto">
-      <header className="sticky top-0 z-10 bg-white border-b border-gray-100 px-4 py-3 flex items-center gap-3">
+      <header className="sticky top-0 z-10 bg-qibla-surface border-b border-gray-100 px-4 py-3 flex items-center gap-3">
         <button
-          onClick={() => navigate(-1)}
+          onClick={() => goBack(navigate)}
           className="w-10 h-10 rounded-full bg-qibla-bg flex items-center justify-center"
           aria-label="رجوع"
         >
@@ -64,7 +67,7 @@ export default function Settings() {
 
       <div className="p-4 space-y-5">
         {/* الحساب */}
-        <div className="bg-white rounded-2xl p-4 border border-gray-100">
+        <div className="bg-qibla-surface rounded-2xl p-4 border border-gray-100">
           <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-3">الحساب</h2>
           {loading ? (
             <p className="text-sm text-qibla-muted">جاري التحميل...</p>
@@ -86,8 +89,28 @@ export default function Settings() {
           )}
         </div>
 
+        {/* المظهر */}
+        <div className="bg-qibla-surface rounded-2xl p-4 border border-gray-100">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold text-qibla-primary font-amiri">المظهر</h2>
+              <p className="text-sm text-qibla-muted mt-1">
+                فعّل الوضع الداكن لتخفيف الإضاءة في الأماكن المعتمة.
+              </p>
+            </div>
+            <button
+              onClick={toggleTheme}
+              aria-pressed={theme === "dark"}
+              className="shrink-0 h-12 px-4 rounded-xl bg-qibla-primary text-white font-bold flex items-center justify-center gap-2"
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === "dark" ? "فاتح" : "داكن"}
+            </button>
+          </div>
+        </div>
+
         {/* حذف الحساب */}
-        <div className="bg-white rounded-2xl p-4 border border-red-100">
+        <div className="bg-qibla-surface rounded-2xl p-4 border border-red-100">
           <div className="flex items-center gap-2 mb-2">
             <AlertTriangle size={18} className="text-qibla-full" />
             <h2 className="text-lg font-bold text-qibla-primary font-amiri">حذف الحساب</h2>

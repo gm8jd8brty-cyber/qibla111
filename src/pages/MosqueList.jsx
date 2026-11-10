@@ -55,7 +55,7 @@ export default function MosqueList() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="ابحث باسم المسجد"
-          className="w-full h-12 pr-11 pl-4 rounded-2xl bg-white border border-gray-200 text-base text-qibla-primary placeholder:text-qibla-muted focus:outline-none focus:border-qibla-gold"
+          className="w-full h-12 pr-11 pl-4 rounded-2xl bg-qibla-surface border border-gray-200 text-base text-qibla-primary placeholder:text-qibla-muted focus:outline-none focus:border-qibla-gold"
         />
       </div>
       {loading ? (

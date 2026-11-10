@@ -43,7 +43,7 @@ export default function StateNotice({
   if (compact) {
     return (
       <div
-        className={`flex items-center gap-2 px-3 py-2 rounded-2xl bg-white border border-gray-100 ${className}`}
+        className={`flex items-center gap-2 px-3 py-2 rounded-2xl bg-qibla-surface border border-gray-100 ${className}`}
       >
         <span className={`shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${config.tone}`}>
           <Icon size={16} />
@@ -64,7 +64,7 @@ export default function StateNotice({
 
   return (
     <div
-      className={`flex flex-col items-center text-center gap-2 px-5 py-8 rounded-2xl bg-white border border-gray-100 ${className}`}
+      className={`flex flex-col items-center text-center gap-2 px-5 py-8 rounded-2xl bg-qibla-surface border border-gray-100 ${className}`}
     >
       <span className={`w-12 h-12 rounded-full flex items-center justify-center ${config.tone}`}>
         <Icon size={24} />

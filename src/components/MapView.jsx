@@ -29,6 +29,18 @@ function Recenter({ center, zoom }) {
   return null;
 }
 
+// إعادة ضبط أبعاد الخريطة عند ظهورها بعد إخفاء التبويب
+function AutoResize() {
+  const map = useMap();
+  useEffect(() => {
+    const container = map.getContainer();
+    const observer = new ResizeObserver(() => map.invalidateSize());
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [map]);
+  return null;
+}
+
 // شكل العلامة وحجمها ولونها بحسب تصنيف المسجد
 function buildIcon(mosque) {
   const marker = MOSQUE_TYPE_MARKERS[getMosqueTypeKey(mosque)] || MOSQUE_TYPE_MARKERS.small;
@@ -74,6 +86,7 @@ export default function MapView({
         scrollWheelZoom
       >
         <Recenter center={center} zoom={14} />
+        <AutoResize />
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution="&copy; OpenStreetMap"
@@ -121,7 +134,7 @@ export default function MapView({
       )}
 
       {hasUserLocation && nearby.length === 0 && (
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-[800] px-4 py-2 rounded-full bg-white/95 shadow text-xs text-qibla-muted border border-gray-100 whitespace-nowrap">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-[800] px-4 py-2 rounded-full bg-qibla-surface/95 shadow text-xs text-qibla-muted border border-gray-100 whitespace-nowrap">
           لا توجد مساجد مسجّلة ضمن {radiusKm} كم من موقعك
         </div>
       )}

@@ -7,13 +7,13 @@ export default function Admin() {
   return (
     <div className="h-full overflow-y-auto p-4 space-y-5">
       <div className="flex items-center gap-2 pt-2">
-        <button onClick={() => navigate("/home")} className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm" aria-label="رجوع">
+        <button onClick={() => navigate("/home")} className="w-10 h-10 rounded-full bg-qibla-surface flex items-center justify-center shadow-sm" aria-label="رجوع">
           <ArrowRight size={20} className="text-qibla-primary" />
         </button>
         <h1 className="text-2xl font-bold text-qibla-primary font-amiri">لوحة المسؤول</h1>
       </div>
 
-      <div className="bg-white rounded-2xl p-5 border border-gray-100">
+      <div className="bg-qibla-surface rounded-2xl p-5 border border-gray-100">
         <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-2">إدارة المساجد</h2>
         <p className="text-sm text-qibla-muted mb-4 leading-relaxed">
           إضافة المساجد وتعديلها وحذفها، مع بيانات المرافق الكاملة للرجال والنساء.
@@ -27,7 +27,7 @@ export default function Admin() {
         </button>
       </div>
 
-      <div className="bg-white rounded-2xl p-5 border border-gray-100">
+      <div className="bg-qibla-surface rounded-2xl p-5 border border-gray-100">
         <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-2">مساجد Google</h2>
         <p className="text-sm text-qibla-muted mb-4">
           استعرض المساجد المجلوبة من Google (تتطلب تفعيل الدوال الخلفية).

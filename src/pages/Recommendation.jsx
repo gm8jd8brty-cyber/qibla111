@@ -82,7 +82,7 @@ export default function Recommendation() {
             className={`shrink-0 h-10 px-4 rounded-full text-sm font-medium border transition-colors ${
               activeFilters.includes(f.key)
                 ? "bg-qibla-primary text-white border-qibla-primary"
-                : "bg-white text-qibla-muted border-gray-200"
+                : "bg-qibla-surface text-qibla-muted border-gray-200"
             }`}
           >
             {f.label}
@@ -90,7 +90,7 @@ export default function Recommendation() {
         ))}
       </div>
 
-      <div className="bg-white rounded-2xl border-2 border-qibla-gold p-4 shadow-md">
+      <div className="bg-qibla-surface rounded-2xl border-2 border-qibla-gold p-4 shadow-md">
         <div className="flex items-center gap-2 mb-3">
           <span className="px-2.5 py-1 rounded-full bg-qibla-gold text-white text-xs font-bold">الأفضل لك</span>
         </div>

@@ -38,7 +38,7 @@ function TextInput({ value, onChange, placeholder, type = "text" }) {
       value={value}
       onChange={onChange}
       placeholder={placeholder}
-      className="w-full h-11 px-3 rounded-lg bg-white border border-gray-200 text-base focus:outline-none focus:border-qibla-gold"
+      className="w-full h-11 px-3 rounded-lg bg-qibla-surface border border-gray-200 text-base focus:outline-none focus:border-qibla-gold"
     />
   );
 }
@@ -53,7 +53,7 @@ function SelectInput({ value, onChange, options, title }) {
       <DrawerTrigger asChild>
         <button
           type="button"
-          className="w-full h-11 px-3 rounded-lg bg-white border border-gray-200 text-base flex items-center justify-between gap-2"
+          className="w-full h-11 px-3 rounded-lg bg-qibla-surface border border-gray-200 text-base flex items-center justify-between gap-2"
         >
           <span className={selected ? "text-qibla-primary" : "text-qibla-muted"}>
             {selected?.label || "اختر"}
@@ -62,7 +62,7 @@ function SelectInput({ value, onChange, options, title }) {
         </button>
       </DrawerTrigger>
 
-      <DrawerContent className="!z-[3000] mx-auto max-w-[480px] bg-white border-gray-100">
+      <DrawerContent className="!z-[3000] mx-auto max-w-[480px] bg-qibla-surface border-gray-100">
         <DrawerHeader className="pb-2">
           <DrawerTitle className="text-base font-bold text-qibla-primary font-amiri text-center">
             {title || "اختر"}
@@ -101,12 +101,12 @@ function Toggle({ label, checked, onChange }) {
       type="button"
       onClick={() => onChange(!checked)}
       className={`flex items-center justify-between w-full h-11 px-3 rounded-lg border transition-colors ${
-        checked ? "bg-qibla-primary/10 border-qibla-primary" : "bg-white border-gray-200"
+        checked ? "bg-qibla-primary/10 border-qibla-primary" : "bg-qibla-surface border-gray-200"
       }`}
     >
       <span className="text-sm text-qibla-secondary">{label}</span>
       <div className={`w-10 h-6 rounded-full relative transition-colors ${checked ? "bg-qibla-primary" : "bg-gray-300"}`}>
-        <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-white transition-all ${checked ? "right-0.5" : "left-0.5"}`} />
+        <div className={`absolute top-0.5 w-5 h-5 rounded-full bg-qibla-surface transition-all ${checked ? "right-0.5" : "left-0.5"}`} />
       </div>
     </button>
   );
@@ -175,14 +175,14 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
           <h2 className="text-xl font-bold text-qibla-primary font-amiri">
             {mosque ? "تعديل المسجد" : "إضافة مسجد جديد"}
           </h2>
-          <button onClick={onCancel} className="p-2 rounded-full bg-white">
+          <button onClick={onCancel} className="p-2 rounded-full bg-qibla-surface">
             <X size={20} className="text-qibla-primary" />
           </button>
         </div>
 
         <div className="space-y-4">
           {/* البيانات الأساسية */}
-          <div className="bg-white rounded-2xl p-4 space-y-3">
+          <div className="bg-qibla-surface rounded-2xl p-4 space-y-3">
             <h3 className="font-bold text-qibla-primary font-amiri">البيانات الأساسية</h3>
             <Field label="اسم المسجد *"><TextInput value={form.name} onChange={set("name")} placeholder="مسجد..." /></Field>
             <Field label="الاسم بالإنجليزية"><TextInput value={form.name_en} onChange={set("name_en")} placeholder="Mosque name" /></Field>
@@ -232,7 +232,7 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
           </div>
 
           {/* الطاقة الاستيعابية */}
-          <div className="bg-white rounded-2xl p-4 space-y-3">
+          <div className="bg-qibla-surface rounded-2xl p-4 space-y-3">
             <h3 className="font-bold text-qibla-primary font-amiri">الطاقة الاستيعابية</h3>
             <div className="grid grid-cols-2 gap-3">
               <Field label="طاقة الرجال"><TextInput type="number" value={form.capacity_men} onChange={setNum("capacity_men")} /></Field>
@@ -245,7 +245,7 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
           </div>
 
           {/* الخدمات العامة */}
-          <div className="bg-white rounded-2xl p-4 space-y-3">
+          <div className="bg-qibla-surface rounded-2xl p-4 space-y-3">
             <h3 className="font-bold text-qibla-primary font-amiri">الخدمات العامة</h3>
             <Toggle label="مصلى الرجال" checked={form.has_men_prayer_hall} onChange={setBool("has_men_prayer_hall")} />
             <Toggle label="مصلى النساء" checked={form.has_women_prayer_hall} onChange={setBool("has_women_prayer_hall")} />
@@ -255,12 +255,12 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
             <Toggle label="تحفيظ القرآن" checked={form.quran_memorization} onChange={setBool("quran_memorization")} />
             <Toggle label="مصاحف متوفرة" checked={form.quran_available} onChange={setBool("quran_available")} />
             <Field label="خدمات إضافية">
-              <textarea value={form.additional_services} onChange={set("additional_services")} rows={2} placeholder="..." className="w-full p-3 rounded-lg bg-white border border-gray-200 text-base focus:outline-none focus:border-qibla-gold resize-none" />
+              <textarea value={form.additional_services} onChange={set("additional_services")} rows={2} placeholder="..." className="w-full p-3 rounded-lg bg-qibla-surface border border-gray-200 text-base focus:outline-none focus:border-qibla-gold resize-none" />
             </Field>
           </div>
 
           {/* مرافق الرجال */}
-          <div className="bg-white rounded-2xl p-4 space-y-3">
+          <div className="bg-qibla-surface rounded-2xl p-4 space-y-3">
             <h3 className="font-bold text-qibla-primary font-amiri">مرافق الرجال</h3>
             <Field label="عدد المصليات"><TextInput type="number" value={form.men_prayer_halls} onChange={setNum("men_prayer_halls")} /></Field>
             <Toggle label="مرافق الوضوء" checked={form.men_wudu_facilities} onChange={setBool("men_wudu_facilities")} />
@@ -269,7 +269,7 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
           </div>
 
           {/* مرافق النساء */}
-          <div className="bg-white rounded-2xl p-4 space-y-3">
+          <div className="bg-qibla-surface rounded-2xl p-4 space-y-3">
             <h3 className="font-bold text-qibla-primary font-amiri">مرافق النساء</h3>
             <Field label="عدد المصليات"><TextInput type="number" value={form.women_prayer_halls} onChange={setNum("women_prayer_halls")} /></Field>
             <Toggle label="مرافق الوضوء" checked={form.women_wudu_facilities} onChange={setBool("women_wudu_facilities")} />
@@ -293,7 +293,7 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
             </button>
             <button
               onClick={onCancel}
-              className="flex-1 h-12 bg-white text-qibla-muted rounded-xl font-medium border border-gray-200"
+              className="flex-1 h-12 bg-qibla-surface text-qibla-muted rounded-xl font-medium border border-gray-200"
             >
               إلغاء
             </button>

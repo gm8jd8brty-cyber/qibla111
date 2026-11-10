@@ -63,7 +63,7 @@ export default function GoogleMosques() {
       <div className="flex items-center gap-2 pt-2">
         <button
           onClick={() => navigate("/admin")}
-          className="w-10 h-10 rounded-full bg-white flex items-center justify-center shadow-sm"
+          className="w-10 h-10 rounded-full bg-qibla-surface flex items-center justify-center shadow-sm"
           aria-label="رجوع"
         >
           <ArrowRight size={20} className="text-qibla-primary" />
@@ -97,7 +97,7 @@ export default function GoogleMosques() {
               <button
                 key={m.id}
                 onClick={() => handleSelect(m)}
-                className="w-full text-right bg-white rounded-2xl border border-gray-100 p-4 shadow-sm hover:shadow-md transition-shadow"
+                className="w-full text-right bg-qibla-surface rounded-2xl border border-gray-100 p-4 shadow-sm hover:shadow-md transition-shadow"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex-1 min-w-0">
@@ -144,7 +144,7 @@ export default function GoogleMosques() {
         >
           <div className="absolute inset-0 bg-black/40" />
           <div
-            className="relative w-full bg-white rounded-t-3xl p-5 pb-8 max-h-[80%] overflow-y-auto"
+            className="relative w-full bg-qibla-surface rounded-t-3xl p-5 pb-8 max-h-[80%] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-4" />
