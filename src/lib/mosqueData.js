@@ -5,8 +5,24 @@ export const USER_DEFAULT_LOCATION = { lat: 21.4225, lng: 39.8262 }; // قرب �
 
 export const NEARBY_RADIUS_KM = 10; // نطاق عرض المساجد القريبة حول المستخدم
 
+// نطاقات الطاقة الاستيعابية التي تحدد تصنيف المسجد
+export const TYPE_CAPACITY_RANGES = {
+  jami: 500, // من 500 مصلٍ يُعد جامعاً
+  grand: 2000, // من 2000 مصلٍ يُعد جامعاً كبيراً
+};
+
+// تصنيف المسجد حسب الطاقة الاستيعابية
+export function getMosqueTypeKeyFromCapacity(totalCapacity) {
+  const total = Number(totalCapacity) || 0;
+  if (total >= TYPE_CAPACITY_RANGES.grand) return "grand";
+  if (total >= TYPE_CAPACITY_RANGES.jami) return "jami";
+  return "small";
+}
+
 // مفتاح نوع المسجد لاختيار الرمز على الخريطة
 export function getMosqueTypeKey(mosque) {
+  const total = getTotalCapacity(mosque);
+  if (total > 0) return getMosqueTypeKeyFromCapacity(total);
   const type = mosque?.mosque_type;
   if (type === "جامع كبير") return "grand";
   if (type === "جامع") return "jami";

@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { X, Check, ChevronDown } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { MOSQUE_TYPE_MARKERS } from "@/lib/mapIcons";
+import { getMosqueTypeKeyFromCapacity, TYPE_CAPACITY_RANGES } from "@/lib/mosqueData";
 import {
   Drawer,
   DrawerTrigger,
@@ -121,6 +123,10 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
     }
   }, [mosque]);
 
+  const totalCapacity = (Number(form.capacity_men) || 0) + (Number(form.capacity_women) || 0);
+  const typeMarker =
+    MOSQUE_TYPE_MARKERS[getMosqueTypeKeyFromCapacity(totalCapacity)] || MOSQUE_TYPE_MARKERS.small;
+
   const set = (key) => (e) => {
     const val = e.target.value;
     setForm((prev) => ({ ...prev, [key]: val }));
@@ -143,6 +149,7 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
     try {
       const payload = {
         ...form,
+        mosque_type: typeMarker.label,
         latitude: form.latitude === "" ? null : Number(form.latitude),
         longitude: form.longitude === "" ? null : Number(form.longitude),
       };
@@ -179,17 +186,22 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
             <h3 className="font-bold text-qibla-primary font-amiri">البيانات الأساسية</h3>
             <Field label="اسم المسجد *"><TextInput value={form.name} onChange={set("name")} placeholder="مسجد..." /></Field>
             <Field label="الاسم بالإنجليزية"><TextInput value={form.name_en} onChange={set("name_en")} placeholder="Mosque name" /></Field>
-            <Field label="نوع المسجد">
-              <SelectInput
-                value={form.mosque_type}
-                title="نوع المسجد"
-                onChange={(val) => setForm((prev) => ({ ...prev, mosque_type: val }))}
-                options={[
-                  { value: "مسجد", label: "مسجد" },
-                  { value: "جامع", label: "جامع" },
-                  { value: "جامع كبير", label: "جامع كبير" },
-                ]}
-              />
+            <Field label="نوع المسجد (يُحدد تلقائياً حسب الطاقة)">
+              <div className="h-11 px-3 rounded-lg bg-qibla-bg border border-gray-200 flex items-center justify-between gap-2">
+                <span
+                  className="px-2 py-0.5 rounded-full text-xs font-bold border"
+                  style={{
+                    backgroundColor: typeMarker.bg,
+                    color: typeMarker.text,
+                    borderColor: typeMarker.border,
+                  }}
+                >
+                  {typeMarker.label}
+                </span>
+                <span className="text-[11px] text-qibla-muted">
+                  جامع من {TYPE_CAPACITY_RANGES.jami} • جامع كبير من {TYPE_CAPACITY_RANGES.grand}
+                </span>
+              </div>
             </Field>
             <Field label="التصنيف">
               <SelectInput

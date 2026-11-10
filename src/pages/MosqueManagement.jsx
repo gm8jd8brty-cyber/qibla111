@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowRight, Plus, Pencil, Trash2, RefreshCw } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import MosqueForm from "@/components/MosqueForm";
-import { getTotalCapacity } from "@/lib/mosqueData";
+import { getTotalCapacity, getMosqueTypeMarker } from "@/lib/mosqueData";
 
 export default function MosqueManagement() {
   const navigate = useNavigate();
@@ -88,7 +88,16 @@ export default function MosqueManagement() {
                     {[m.district, m.address].filter(Boolean).join(" • ") || "بدون عنوان"}
                   </p>
                   <div className="flex items-center gap-2 mt-2 text-xs text-qibla-muted">
-                    <span className="px-2 py-0.5 rounded-full bg-qibla-bg">{m.mosque_type || "غير مصنف"}</span>
+                    <span
+                      className="px-2 py-0.5 rounded-full font-bold border"
+                      style={{
+                        backgroundColor: getMosqueTypeMarker(m).bg,
+                        color: getMosqueTypeMarker(m).text,
+                        borderColor: getMosqueTypeMarker(m).border,
+                      }}
+                    >
+                      {getMosqueTypeMarker(m).label}
+                    </span>
                     <span>الطاقة: {getTotalCapacity(m).toLocaleString("en-US")}</span>
                   </div>
                 </div>
