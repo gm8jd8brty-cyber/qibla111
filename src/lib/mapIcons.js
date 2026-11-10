@@ -1,0 +1,4 @@
+// رموز المساجد على الخريطة (SVG أبيض داخل دائرة)
+export const JAMI_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c-1.4 1.2-2.1 2.4-2.1 3.5h4.2c0-1.1-.7-2.3-2.1-3.5Z"/><path d="M7 20.5v-6.5a5 5 0 0 1 10 0v6.5"/><path d="M4.5 20.5V9.5"/><path d="M19.5 20.5V9.5"/><path d="M2.5 20.5h19"/></svg>`;
+
+export const SMALL_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c-1.1 1-1.7 2-1.7 3.1h3.4C13.7 6 13.1 5 12 4Z"/><path d="M7.5 20.5v-5a4.5 4.5 0 0 1 9 0v5"/><path d="M4 20.5h16"/></svg>`;

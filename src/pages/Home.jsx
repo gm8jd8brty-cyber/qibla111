@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, Navigation, Sparkles, RefreshCw } from "lucide-react";
 import MapView from "@/components/MapView";
+import MapLegend from "@/components/MapLegend";
 import MosqueCard from "@/components/MosqueCard";
 import { getRecommendation, USER_DEFAULT_LOCATION, formatDistance } from "@/lib/mosqueData";
 import { requestUserLocation } from "@/lib/location";
@@ -86,6 +87,8 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      <MapLegend />
 
       <div className="relative h-[40vh] shrink-0">
         <MapView
