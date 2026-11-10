@@ -2,6 +2,13 @@
 
 export const USER_DEFAULT_LOCATION = { lat: 21.4225, lng: 39.8262 }; // قرب الكعبة المشرفة
 
+export const NEARBY_RADIUS_KM = 10; // نطاق عرض المساجد القريبة حول المستخدم
+
+// مفتاح نوع المسجد لاختيار الرمز على الخريطة
+export function getMosqueTypeKey(mosque) {
+  return mosque?.mosque_type === "جامع" ? "jami" : "small";
+}
+
 export function hasCoordinates(mosque) {
   return typeof mosque?.latitude === "number" && typeof mosque?.longitude === "number";
 }

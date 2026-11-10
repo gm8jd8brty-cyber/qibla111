@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, Navigation, Sparkles, RefreshCw } from "lucide-react";
 import MapView from "@/components/MapView";
 import MosqueCard from "@/components/MosqueCard";
 import { getRecommendation, USER_DEFAULT_LOCATION, formatDistance } from "@/lib/mosqueData";
+import { requestUserLocation } from "@/lib/location";
 import { base44 } from "@/api/base44Client";
 
 const FILTERS = [
@@ -19,15 +20,19 @@ export default function Home() {
   const [activeFilters, setActiveFilters] = useState([]);
   const [mosques, setMosques] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [hasRealLocation, setHasRealLocation] = useState(false);
+
+  // طلب إذن الموقع وإرجاع الإحداثيات
+  const locate = useCallback(async () => {
+    const loc = await requestUserLocation();
+    setUserLocation(loc);
+    setHasRealLocation(true);
+    return loc;
+  }, []);
 
   useEffect(() => {
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(
-      (pos) => setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-      () => {},
-      { timeout: 5000 }
-    );
-  }, []);
+    locate().catch(() => {});
+  }, [locate]);
 
   useEffect(() => {
     base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 300 })
@@ -84,9 +89,10 @@ export default function Home() {
 
       <div className="relative h-[40vh] shrink-0">
         <MapView
-          userLocation={userLocation}
+          userLocation={hasRealLocation ? userLocation : null}
           mosques={mosques}
-          onSelectMosque={(m) => navigate(`/mosque/${m.id}`)}
+          getLocation={locate}
+          showLocationControls
         />
         {best && (
           <div className="absolute bottom-3 left-3 right-3 z-[500]">
