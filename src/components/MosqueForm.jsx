@@ -141,7 +141,7 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
 
   const handleSubmit = async () => {
     if (!form.name.trim()) {
-      setError("الرجاء تعبئة اسم المسجد");
+      setError("يرجى استكمال البيانات المطلوبة");
       return;
     }
     setSaving(true);

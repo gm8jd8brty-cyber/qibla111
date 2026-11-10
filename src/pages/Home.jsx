@@ -4,6 +4,8 @@ import { Search, Navigation, Sparkles, RefreshCw } from "lucide-react";
 import MapView from "@/components/MapView";
 import MapLegend from "@/components/MapLegend";
 import MosqueCard from "@/components/MosqueCard";
+import StateNotice from "@/components/StateNotice";
+import MapErrorBoundary from "@/components/MapErrorBoundary";
 import { getRecommendation, USER_DEFAULT_LOCATION, formatDistance } from "@/lib/mosqueData";
 import { requestUserLocation } from "@/lib/location";
 import { base44 } from "@/api/base44Client";
@@ -22,13 +24,33 @@ export default function Home() {
   const [mosques, setMosques] = useState([]);
   const [loading, setLoading] = useState(true);
   const [hasRealLocation, setHasRealLocation] = useState(false);
+  const [locationDenied, setLocationDenied] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   // طلب إذن الموقع وإرجاع الإحداثيات
   const locate = useCallback(async () => {
-    const loc = await requestUserLocation();
-    setUserLocation(loc);
-    setHasRealLocation(true);
-    return loc;
+    try {
+      const loc = await requestUserLocation();
+      setUserLocation(loc);
+      setHasRealLocation(true);
+      setLocationDenied(false);
+      return loc;
+    } catch (err) {
+      if (err?.code === 1) setLocationDenied(true);
+      throw err;
+    }
+  }, []);
+
+  const loadMosques = useCallback(() => {
+    setLoading(true);
+    setLoadFailed(false);
+    return base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 300 })
+      .then((page) => setMosques(page.items || page))
+      .catch(() => {
+        setMosques([]);
+        setLoadFailed(true);
+      })
+      .finally(() => setLoading(false));
   }, []);
 
   useEffect(() => {
@@ -36,11 +58,8 @@ export default function Home() {
   }, [locate]);
 
   useEffect(() => {
-    base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 300 })
-      .then((page) => setMosques(page.items || page))
-      .catch(() => setMosques([]))
-      .finally(() => setLoading(false));
-  }, []);
+    loadMosques();
+  }, [loadMosques]);
 
   const recommendations = getRecommendation(
     mosques,
@@ -90,13 +109,21 @@ export default function Home() {
 
       <MapLegend />
 
+      {locationDenied && (
+        <div className="px-4 pt-3">
+          <StateNotice state="location_denied" compact onRetry={() => locate().catch(() => {})} />
+        </div>
+      )}
+
       <div className="relative h-[40vh] shrink-0">
-        <MapView
-          userLocation={hasRealLocation ? userLocation : null}
-          mosques={mosques}
-          getLocation={locate}
-          showLocationControls
-        />
+        <MapErrorBoundary>
+          <MapView
+            userLocation={hasRealLocation ? userLocation : null}
+            mosques={mosques}
+            getLocation={locate}
+            showLocationControls
+          />
+        </MapErrorBoundary>
         {best && (
           <div className="absolute bottom-3 left-3 right-3 z-[500]">
             <button
@@ -126,8 +153,12 @@ export default function Home() {
           <div className="flex justify-center py-10">
             <RefreshCw className="animate-spin text-qibla-gold" size={28} />
           </div>
+        ) : loadFailed ? (
+          <StateNotice state="offline" onRetry={loadMosques} />
+        ) : mosques.length === 0 ? (
+          <StateNotice state="no_data" onRetry={loadMosques} />
         ) : filtered.length === 0 ? (
-          <p className="text-center text-qibla-muted py-10">لا توجد مساجد بعد.</p>
+          <p className="text-center text-qibla-muted py-10">لا توجد مساجد مطابقة لبحثك.</p>
         ) : (
           filtered.map((m) => <MosqueCard key={m.id} mosque={m} userLocation={userLocation} compact />)
         )}
