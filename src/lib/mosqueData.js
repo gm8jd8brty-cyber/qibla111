@@ -6,7 +6,10 @@ export const NEARBY_RADIUS_KM = 10; // نطاق عرض المساجد القري
 
 // مفتاح نوع المسجد لاختيار الرمز على الخريطة
 export function getMosqueTypeKey(mosque) {
-  return mosque?.mosque_type === "جامع" ? "jami" : "small";
+  const type = mosque?.mosque_type;
+  if (type === "جامع كبير") return "grand";
+  if (type === "جامع") return "jami";
+  return "small";
 }
 
 export function hasCoordinates(mosque) {

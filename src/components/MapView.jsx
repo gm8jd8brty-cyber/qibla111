@@ -12,7 +12,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import MosqueMapPopup from "@/components/MosqueMapPopup";
 import MapLocationControls from "@/components/MapLocationControls";
-import { JAMI_SVG, SMALL_SVG } from "@/lib/mapIcons";
+import { JAMI_SVG, SMALL_SVG, GRAND_SVG } from "@/lib/mapIcons";
 import {
   getStatus,
   getDistance,
@@ -30,12 +30,17 @@ function Recenter({ center, zoom }) {
   return null;
 }
 
+// شكل العلامة وحجمها بحسب تصنيف المسجد
+const TYPE_MARKERS = {
+  small: { svg: SMALL_SVG, size: 28 },
+  jami: { svg: JAMI_SVG, size: 34 },
+  grand: { svg: GRAND_SVG, size: 40 },
+};
+
 function buildIcon(mosque) {
-  const isJami = getMosqueTypeKey(mosque) === "jami";
-  const size = isJami ? 34 : 28;
-  const html = `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${getStatus(mosque).color};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center">${
-    isJami ? JAMI_SVG : SMALL_SVG
-  }</div>`;
+  const marker = TYPE_MARKERS[getMosqueTypeKey(mosque)] || TYPE_MARKERS.small;
+  const size = marker.size;
+  const html = `<div style="width:${size}px;height:${size}px;border-radius:50%;background:${getStatus(mosque).color};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center">${marker.svg}</div>`;
   return L.divIcon({
     className: "mosque-pin",
     html,

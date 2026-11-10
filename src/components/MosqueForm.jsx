@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/drawer";
 
 const DEFAULT_FORM = {
-  name: "", name_en: "", mosque_type: "جامع", classification_id: "",
+  name: "", name_en: "", mosque_type: "مسجد", classification_id: "",
   mosque_number: "", district: "",
   address: "", latitude: "", longitude: "",
   has_men_prayer_hall: false, has_women_prayer_hall: false, has_parking: false, quran_memorization: false,
@@ -185,8 +185,9 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
                 title="نوع المسجد"
                 onChange={(val) => setForm((prev) => ({ ...prev, mosque_type: val }))}
                 options={[
+                  { value: "مسجد", label: "مسجد" },
                   { value: "جامع", label: "جامع" },
-                  { value: "مسجد صغير", label: "مسجد صغير" },
+                  { value: "جامع كبير", label: "جامع كبير" },
                 ]}
               />
             </Field>
