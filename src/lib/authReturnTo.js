@@ -3,7 +3,7 @@
 // validation in one place — it is security-sensitive and easy to drift.
 
 // وجهة ما بعد تسجيل الدخول الافتراضية
-export const DEFAULT_POST_LOGIN = "/mosques";
+export const DEFAULT_POST_LOGIN = "/home";
 
 // Resolve ?returnTo= to a safe same-origin path, else DEFAULT_POST_LOGIN.
 //
