@@ -4,6 +4,7 @@ import { Loader2 } from "lucide-react";
 import MfaMethodSetup from "@/components/MfaMethodSetup";
 import { CodeField, MfaHeader, MfaNotice, RememberDevice, ResendLine, useAppInfo, useCooldown } from "@/components/MfaParts";
 import { finishSignIn, mfaSession } from "@/lib/authMfaFlow";
+import { DEFAULT_POST_LOGIN } from "@/lib/authReturnTo";
 
 const SMS_RESEND_SECONDS = 60;
 
@@ -112,7 +113,7 @@ function Verify({ session, challenge, returnTo, onDone }) {
           </Button>
         )}
         <div className="text-center">
-          <a href={returnTo && returnTo !== "/" ? "/login?returnTo=" + encodeURIComponent(returnTo) : "/login"} className="text-sm text-muted-foreground hover:underline">Back to Login</a>
+          <a href={returnTo && returnTo !== DEFAULT_POST_LOGIN ? "/login?returnTo=" + encodeURIComponent(returnTo) : "/login"} className="text-sm text-muted-foreground hover:underline">Back to Login</a>
         </div>
       </div>
     </>
