@@ -9,6 +9,7 @@ import StarRating from "@/components/StarRating";
 import CapacityBar from "@/components/CapacityBar";
 import MapView from "@/components/MapView";
 import NearbyServices from "@/components/NearbyServices";
+import StateNotice from "@/components/StateNotice";
 
 const MOSQUE_IMG = "https://media.base44.com/images/public/6aa1100ce2c8d364457398fc/ab6f9f5b8_generated_f94ee5b4.jpg";
 
@@ -62,7 +63,10 @@ export default function MosqueDetail() {
   if (notFound || !mosque) {
     return (
       <div className="h-full flex flex-col items-center justify-center gap-4 p-6">
-        <p className="text-lg text-qibla-muted">المسجد غير موجود</p>
+        <StateNotice
+          state={navigator.onLine ? "no_data" : "offline"}
+          className="w-full"
+        />
         <button onClick={() => navigate("/mosques")} className="text-qibla-gold font-bold">
           العودة للقائمة
         </button>
@@ -100,7 +104,9 @@ export default function MosqueDetail() {
       setRatings((prev) => prev.filter((r) => r.id !== draft.id));
       setNewRating({ user_name: payload.user_name, rating: payload.rating, comment: payload.comment });
       setRatingError(
-        err?.response?.data?.error || err?.message || "تعذّر إرسال المراجعة، حاول مرة أخرى"
+        !navigator.onLine
+          ? "تحقق من اتصال الإنترنت"
+          : err?.response?.data?.error || err?.message || "تعذّر إرسال المراجعة، حاول مرة أخرى"
       );
     } finally {
       setSubmitting(false);

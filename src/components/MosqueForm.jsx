@@ -161,7 +161,11 @@ export default function MosqueForm({ mosque, classifications, onSave, onCancel }
       }
       onSave?.(result);
     } catch (err) {
-      setError(err.response?.data?.error || err.message || "حدث خطأ أثناء الحفظ");
+      setError(
+        !navigator.onLine
+          ? "تحقق من اتصال الإنترنت"
+          : err.response?.data?.error || err.message || "حدث خطأ أثناء الحفظ"
+      );
     } finally {
       setSaving(false);
     }

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -12,6 +12,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import MosqueMapPopup from "@/components/MosqueMapPopup";
 import MapLocationControls from "@/components/MapLocationControls";
+import StateNotice from "@/components/StateNotice";
 import { MOSQUE_TYPE_MARKERS } from "@/lib/mapIcons";
 import {
   getDistance,
@@ -63,6 +64,22 @@ export default function MapView({
   showLocationControls = false,
   getLocation,
 }) {
+  // متابعة فشل تحميل بلاطات الخريطة لعرض حالة "تعذر تحميل الخريطة"
+  const [tileFailed, setTileFailed] = useState(false);
+  const [mapKey, setMapKey] = useState(0);
+  const tileErrors = useRef(0);
+
+  const handleTileError = () => {
+    tileErrors.current += 1;
+    if (tileErrors.current >= 3) setTileFailed(true);
+  };
+
+  const retryMap = () => {
+    tileErrors.current = 0;
+    setTileFailed(false);
+    setMapKey((k) => k + 1);
+  };
+
   const hasUserLocation =
     typeof userLocation?.lat === "number" && typeof userLocation?.lng === "number";
   const center = hasUserLocation
@@ -80,6 +97,7 @@ export default function MapView({
   return (
     <div className="relative w-full h-full">
       <MapContainer
+        key={mapKey}
         center={center}
         zoom={14}
         style={{ height, width: "100%", zIndex: 0 }}
@@ -90,6 +108,7 @@ export default function MapView({
         <TileLayer
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           attribution="&copy; OpenStreetMap"
+          eventHandlers={{ tileerror: handleTileError }}
         />
 
         {hasUserLocation && (
@@ -126,6 +145,15 @@ export default function MapView({
           </Marker>
         ))}
       </MapContainer>
+
+      {tileFailed && (
+        <div className="absolute inset-0 z-[900] flex items-center justify-center bg-qibla-bg/95 p-4">
+          <StateNotice
+            state={navigator.onLine ? "map_error" : "offline"}
+            onRetry={retryMap}
+          />
+        </div>
+      )}
 
       {showLocationControls && getLocation && (
         <div className="absolute top-3 right-3 z-[800]">

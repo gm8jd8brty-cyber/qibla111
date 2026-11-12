@@ -154,7 +154,10 @@ export default function Home() {
             <RefreshCw className="animate-spin text-qibla-gold" size={28} />
           </div>
         ) : loadFailed ? (
-          <StateNotice state="offline" onRetry={loadMosques} />
+          <StateNotice
+            state={navigator.onLine ? "no_data" : "offline"}
+            onRetry={loadMosques}
+          />
         ) : mosques.length === 0 ? (
           <StateNotice state="no_data" onRetry={loadMosques} />
         ) : filtered.length === 0 ? (

@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowRight, Plus, Pencil, Trash2, RefreshCw } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import MosqueForm from "@/components/MosqueForm";
+import StateNotice from "@/components/StateNotice";
 import { getTotalCapacity, getMosqueTypeMarker } from "@/lib/mosqueData";
 
 export default function MosqueManagement() {
@@ -13,9 +14,11 @@ export default function MosqueManagement() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState(null);
   const [confirmDelete, setConfirmDelete] = useState(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const loadData = async () => {
     setLoading(true);
+    setLoadFailed(false);
     try {
       const [mosquePage, classList] = await Promise.all([
         base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 300 }),
@@ -26,6 +29,7 @@ export default function MosqueManagement() {
     } catch {
       setMosques([]);
       setClassifications([]);
+      setLoadFailed(true);
     } finally {
       setLoading(false);
     }
@@ -70,6 +74,11 @@ export default function MosqueManagement() {
         <div className="flex justify-center py-20">
           <RefreshCw className="animate-spin text-qibla-gold" size={28} />
         </div>
+      ) : loadFailed ? (
+        <StateNotice
+          state={navigator.onLine ? "no_data" : "offline"}
+          onRetry={loadData}
+        />
       ) : mosques.length === 0 ? (
         <div className="text-center py-20">
           <p className="text-qibla-muted">لا توجد مساجد بعد. أضف مسجدًا جديدًا للبدء.</p>

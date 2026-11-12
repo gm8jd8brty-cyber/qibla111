@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Search, RefreshCw } from "lucide-react";
 import MosqueCard from "@/components/MosqueCard";
 import PullToRefresh from "@/components/PullToRefresh";
+import StateNotice from "@/components/StateNotice";
 import { getDistance, USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
 import { base44 } from "@/api/base44Client";
 
@@ -10,6 +11,7 @@ export default function MosqueList() {
   const [userLocation, setUserLocation] = useState(USER_DEFAULT_LOCATION);
   const [mosques, setMosques] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     if (!navigator.geolocation) return;
@@ -21,6 +23,7 @@ export default function MosqueList() {
   }, []);
 
   const load = useCallback(async () => {
+    setLoadFailed(false);
     const page = await base44.entities.Mosques.filter(
       search ? { name: { $regex: search, $options: "i" } } : {},
       { sort: "-updated_date", limit: 300 }
@@ -31,11 +34,21 @@ export default function MosqueList() {
   useEffect(() => {
     setLoading(true);
     load()
-      .catch(() => setMosques([]))
+      .catch(() => {
+        setMosques([]);
+        setLoadFailed(true);
+      })
       .finally(() => setLoading(false));
   }, [load]);
 
-  const refresh = useCallback(() => load().catch(() => setMosques([])), [load]);
+  const refresh = useCallback(
+    () =>
+      load().catch(() => {
+        setMosques([]);
+        setLoadFailed(true);
+      }),
+    [load]
+  );
 
   const sorted = [...mosques].sort(
     (a, b) =>
@@ -62,10 +75,13 @@ export default function MosqueList() {
         <div className="flex justify-center py-20">
           <RefreshCw className="animate-spin text-qibla-gold" size={28} />
         </div>
+      ) : loadFailed ? (
+        <StateNotice
+          state={navigator.onLine ? "no_data" : "offline"}
+          onRetry={refresh}
+        />
       ) : sorted.length === 0 ? (
-        <div className="text-center py-20">
-          <p className="text-qibla-muted">لا توجد مساجد مطابقة.</p>
-        </div>
+        <StateNotice state="no_data" onRetry={refresh} />
       ) : (
         <div className="space-y-3">
           {sorted.map((m) => (

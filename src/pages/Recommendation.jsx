@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Sparkles, Navigation, MapPin, RefreshCw } from "lucide-react";
 import { getRecommendation, USER_DEFAULT_LOCATION, formatDistance, hasCoordinates } from "@/lib/mosqueData";
 import MosqueCard from "@/components/MosqueCard";
+import StateNotice from "@/components/StateNotice";
 import { base44 } from "@/api/base44Client";
 
 const FILTERS = [
@@ -17,6 +18,7 @@ export default function Recommendation() {
   const [activeFilters, setActiveFilters] = useState([]);
   const [mosques, setMosques] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   useEffect(() => {
     if (!navigator.geolocation) return;
@@ -27,11 +29,20 @@ export default function Recommendation() {
     );
   }, []);
 
-  useEffect(() => {
-    base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 300 })
+  const loadMosques = () => {
+    setLoading(true);
+    setLoadFailed(false);
+    return base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 300 })
       .then((page) => setMosques(page.items || page))
-      .catch(() => setMosques([]))
+      .catch(() => {
+        setMosques([]);
+        setLoadFailed(true);
+      })
       .finally(() => setLoading(false));
+  };
+
+  useEffect(() => {
+    loadMosques();
   }, []);
 
   const recommendations = getRecommendation(
@@ -58,8 +69,12 @@ export default function Recommendation() {
 
   if (!best) {
     return (
-      <div className="h-full flex items-center justify-center p-6 text-center">
-        <p className="text-qibla-muted">لا توجد مساجد متاحة حاليًا.</p>
+      <div className="h-full flex items-center justify-center p-6">
+        <StateNotice
+          state={loadFailed && !navigator.onLine ? "offline" : "no_data"}
+          onRetry={loadMosques}
+          className="w-full"
+        />
       </div>
     );
   }

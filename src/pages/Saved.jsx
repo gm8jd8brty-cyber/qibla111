@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Heart, RefreshCw } from "lucide-react";
 import MosqueCard from "@/components/MosqueCard";
 import PullToRefresh from "@/components/PullToRefresh";
+import StateNotice from "@/components/StateNotice";
 import { useSavedMosques } from "@/hooks/useSavedMosques";
 import { USER_DEFAULT_LOCATION } from "@/lib/mosqueData";
 import { base44 } from "@/api/base44Client";
@@ -12,8 +13,10 @@ export default function Saved() {
   const { saved } = useSavedMosques();
   const [mosques, setMosques] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const load = useCallback(async () => {
+    setLoadFailed(false);
     if (saved.length === 0) {
       setMosques([]);
       return;
@@ -22,6 +25,11 @@ export default function Saved() {
     setMosques(page.items || page);
   }, [saved]);
 
+  const handleFailure = () => {
+    setMosques([]);
+    setLoadFailed(true);
+  };
+
   useEffect(() => {
     if (saved.length === 0) {
       setMosques([]);
@@ -29,11 +37,11 @@ export default function Saved() {
       return;
     }
     load()
-      .catch(() => setMosques([]))
+      .catch(handleFailure)
       .finally(() => setLoading(false));
   }, [load, saved]);
 
-  const refresh = useCallback(() => load().catch(() => setMosques([])), [load]);
+  const refresh = useCallback(() => load().catch(handleFailure), [load]);
 
   return (
     <PullToRefresh onRefresh={refresh} className="p-4">
@@ -43,6 +51,11 @@ export default function Saved() {
         <div className="flex justify-center py-20">
           <RefreshCw className="animate-spin text-qibla-gold" size={28} />
         </div>
+      ) : loadFailed ? (
+        <StateNotice
+          state={navigator.onLine ? "no_data" : "offline"}
+          onRetry={refresh}
+        />
       ) : mosques.length === 0 ? (
         <div className="flex flex-col items-center justify-center py-20 text-center">
           <div className="w-16 h-16 rounded-full bg-qibla-bg flex items-center justify-center mb-4">
