@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowRight, Mail, Trash2, User, AlertTriangle, Moon, Sun } from "lucide-react";
+import { ArrowRight, Mail, Trash2, User, AlertTriangle, Moon, Sun, Smartphone } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { goBack } from "@/lib/navigation";
 import useTheme from "@/hooks/useTheme";
@@ -15,13 +15,19 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
+const THEME_OPTIONS = [
+  { value: "system", label: "النظام", Icon: Smartphone },
+  { value: "light", label: "فاتح", Icon: Sun },
+  { value: "dark", label: "داكن", Icon: Moon },
+];
+
 export default function Settings() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState(false);
   const [error, setError] = useState("");
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     base44.auth
@@ -91,21 +97,31 @@ export default function Settings() {
 
         {/* المظهر */}
         <div className="bg-qibla-surface rounded-2xl p-4 border border-gray-100">
-          <div className="flex items-center justify-between gap-3">
-            <div>
-              <h2 className="text-lg font-bold text-qibla-primary font-amiri">المظهر</h2>
-              <p className="text-sm text-qibla-muted mt-1">
-                فعّل الوضع الداكن لتخفيف الإضاءة في الأماكن المعتمة.
-              </p>
-            </div>
-            <button
-              onClick={toggleTheme}
-              aria-pressed={theme === "dark"}
-              className="shrink-0 h-12 px-4 rounded-xl bg-qibla-primary text-white font-bold flex items-center justify-center gap-2"
-            >
-              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
-              {theme === "dark" ? "فاتح" : "داكن"}
-            </button>
+          <h2 className="text-lg font-bold text-qibla-primary font-amiri">المظهر</h2>
+          <p className="text-sm text-qibla-muted mt-1">
+            اختر «النظام» ليتبع التطبيق وضع جهازك، أو ثبّت الوضع الفاتح أو الداكن.
+          </p>
+          <div
+            role="group"
+            aria-label="وضع المظهر"
+            className="mt-3 grid grid-cols-3 gap-1.5 p-1.5 rounded-xl bg-qibla-bg"
+          >
+            {THEME_OPTIONS.map(({ value, label, Icon }) => {
+              const active = theme === value;
+              return (
+                <button
+                  key={value}
+                  onClick={() => setTheme(value)}
+                  aria-pressed={active}
+                  className={`h-12 rounded-lg flex items-center justify-center gap-1.5 text-sm font-bold transition-colors ${
+                    active ? "bg-qibla-primary text-white shadow-sm" : "text-qibla-muted"
+                  }`}
+                >
+                  <Icon size={18} />
+                  {label}
+                </button>
+              );
+            })}
           </div>
         </div>
 

@@ -7,7 +7,7 @@ import { getStatus, getDistance, getTotalCapacity, getMosqueTypeMarker, USER_DEF
 import { goBack } from "@/lib/navigation";
 import StarRating from "@/components/StarRating";
 import CapacityBar from "@/components/CapacityBar";
-import MapView from "@/components/MapView";
+import LazyMapView from "@/components/LazyMapView";
 import NearbyServices from "@/components/NearbyServices";
 import StateNotice from "@/components/StateNotice";
 
@@ -239,7 +239,7 @@ export default function MosqueDetail() {
           <div className="bg-qibla-surface rounded-2xl p-4 border border-gray-100">
             <h2 className="text-lg font-bold text-qibla-primary font-amiri mb-3">الموقع على الخريطة</h2>
             <div className="h-44 rounded-xl overflow-hidden">
-              <MapView userLocation={{ lat: mosque.latitude, lng: mosque.longitude }} mosques={[mosque]} height="100%" />
+              <LazyMapView userLocation={{ lat: mosque.latitude, lng: mosque.longitude }} mosques={[mosque]} height="100%" />
             </div>
           </div>
         )}

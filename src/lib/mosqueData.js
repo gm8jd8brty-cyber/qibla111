@@ -5,6 +5,9 @@ export const USER_DEFAULT_LOCATION = { lat: 21.4225, lng: 39.8262 }; // قرب �
 
 export const NEARBY_RADIUS_KM = 10; // نطاق عرض المساجد القريبة حول المستخدم
 
+// أقصى عدد مساجد يُجلب في الطلب الواحد لتقليل زمن الترتيب والحساب على الجوال
+export const MOSQUE_FETCH_LIMIT = 120;
+
 // نطاقات الطاقة الاستيعابية التي تحدد تصنيف المسجد
 export const TYPE_CAPACITY_RANGES = {
   jami: 500, // من 500 مصلٍ يُعد جامعاً

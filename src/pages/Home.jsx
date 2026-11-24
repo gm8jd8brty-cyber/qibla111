@@ -1,12 +1,18 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search, Navigation, Sparkles, RefreshCw } from "lucide-react";
-import MapView from "@/components/MapView";
+import LazyMapView from "@/components/LazyMapView";
 import MapLegend from "@/components/MapLegend";
 import MosqueCard from "@/components/MosqueCard";
 import StateNotice from "@/components/StateNotice";
 import MapErrorBoundary from "@/components/MapErrorBoundary";
-import { getRecommendation, USER_DEFAULT_LOCATION, formatDistance } from "@/lib/mosqueData";
+import PullToRefresh from "@/components/PullToRefresh";
+import {
+  getRecommendation,
+  USER_DEFAULT_LOCATION,
+  MOSQUE_FETCH_LIMIT,
+  formatDistance,
+} from "@/lib/mosqueData";
 import { requestUserLocation } from "@/lib/location";
 import { base44 } from "@/api/base44Client";
 
@@ -44,7 +50,7 @@ export default function Home() {
   const loadMosques = useCallback(() => {
     setLoading(true);
     setLoadFailed(false);
-    return base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: 300 })
+    return base44.entities.Mosques.filter({}, { sort: "-updated_date", limit: MOSQUE_FETCH_LIMIT })
       .then((page) => setMosques(page.items || page))
       .catch(() => {
         setMosques([]);
@@ -61,17 +67,26 @@ export default function Home() {
     loadMosques();
   }, [loadMosques]);
 
-  const recommendations = getRecommendation(
-    mosques,
-    userLocation.lat,
-    userLocation.lng,
-    Object.fromEntries(activeFilters.map((k) => [k, true]))
+  // ترتيب الاقتراحات محسوب مرة واحدة لكل تغيير في البيانات أو الموقع أو المرشحات
+  const recommendations = useMemo(
+    () =>
+      getRecommendation(
+        mosques,
+        userLocation.lat,
+        userLocation.lng,
+        Object.fromEntries(activeFilters.map((k) => [k, true]))
+      ),
+    [mosques, userLocation, activeFilters]
   );
   const best = recommendations[0];
 
-  const filtered = search
-    ? mosques.filter((m) => m.name?.includes(search) || m.address?.includes(search))
-    : mosques;
+  const filtered = useMemo(
+    () =>
+      search
+        ? mosques.filter((m) => m.name?.includes(search) || m.address?.includes(search))
+        : mosques,
+    [mosques, search]
+  );
 
   const toggleFilter = (key) =>
     setActiveFilters((prev) =>
@@ -117,7 +132,7 @@ export default function Home() {
 
       <div className="relative h-[40vh] shrink-0">
         <MapErrorBoundary>
-          <MapView
+          <LazyMapView
             userLocation={hasRealLocation ? userLocation : null}
             mosques={mosques}
             getLocation={locate}
@@ -147,25 +162,27 @@ export default function Home() {
         )}
       </div>
 
-      <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3">
-        <h2 className="text-lg font-bold text-qibla-primary font-amiri">المساجد القريبة</h2>
-        {loading ? (
-          <div className="flex justify-center py-10">
-            <RefreshCw className="animate-spin text-qibla-gold" size={28} />
-          </div>
-        ) : loadFailed ? (
-          <StateNotice
-            state={navigator.onLine ? "no_data" : "offline"}
-            onRetry={loadMosques}
-          />
-        ) : mosques.length === 0 ? (
-          <StateNotice state="no_data" onRetry={loadMosques} />
-        ) : filtered.length === 0 ? (
-          <p className="text-center text-qibla-muted py-10">لا توجد مساجد مطابقة لبحثك.</p>
-        ) : (
-          filtered.map((m) => <MosqueCard key={m.id} mosque={m} userLocation={userLocation} compact />)
-        )}
-      </div>
+      <PullToRefresh onRefresh={loadMosques} className="flex-1 min-h-0 px-4 py-4">
+        <div className="space-y-3">
+          <h2 className="text-lg font-bold text-qibla-primary font-amiri">المساجد القريبة</h2>
+          {loading ? (
+            <div className="flex justify-center py-10">
+              <RefreshCw className="animate-spin text-qibla-gold" size={28} />
+            </div>
+          ) : loadFailed ? (
+            <StateNotice
+              state={navigator.onLine ? "no_data" : "offline"}
+              onRetry={loadMosques}
+            />
+          ) : mosques.length === 0 ? (
+            <StateNotice state="no_data" onRetry={loadMosques} />
+          ) : filtered.length === 0 ? (
+            <p className="text-center text-qibla-muted py-10">لا توجد مساجد مطابقة لبحثك.</p>
+          ) : (
+            filtered.map((m) => <MosqueCard key={m.id} mosque={m} userLocation={userLocation} compact />)
+          )}
+        </div>
+      </PullToRefresh>
     </div>
   );
 }
